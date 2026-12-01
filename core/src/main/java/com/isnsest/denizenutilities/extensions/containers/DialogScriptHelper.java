@@ -2,8 +2,10 @@ package com.isnsest.denizenutilities.extensions.containers;
 
 import com.denizenscript.denizencore.objects.ObjectTag;
 import com.denizenscript.denizencore.objects.core.MapTag;
+import com.denizenscript.denizencore.utilities.CoreUtilities;
 import com.denizenscript.denizencore.utilities.YamlConfiguration;
 import com.denizenscript.denizencore.utilities.text.StringHolder;
+import com.destroystokyo.paper.event.player.PlayerConnectionCloseEvent;
 import io.papermc.paper.connection.PlayerCommonConnection;
 import io.papermc.paper.connection.PlayerConfigurationConnection;
 import io.papermc.paper.connection.PlayerGameConnection;
@@ -16,7 +18,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 public class DialogScriptHelper implements Listener {
 
-    public static final Map<UUID, DialogData> dialogDataMap = new ConcurrentHashMap<>();
+    public static final Map<UUID, Map<String, DialogData>> dialogDataMap = new ConcurrentHashMap<>();
 
     public static UUID keyOf(PlayerCommonConnection connection) {
         if (connection instanceof PlayerGameConnection game) {
@@ -28,21 +30,31 @@ public class DialogScriptHelper implements Listener {
         return null;
     }
 
-    public static void put(PlayerCommonConnection connection, DialogData data) {
+    public static void put(PlayerCommonConnection connection, String scriptName, DialogData data) {
         UUID key = keyOf(connection);
-        if (key != null) {
-            dialogDataMap.put(key, data);
+        if (key != null && scriptName != null) {
+            dialogDataMap.computeIfAbsent(key, k -> new ConcurrentHashMap<>())
+                    .put(CoreUtilities.toLowerCase(scriptName), data);
         }
     }
 
-    public static DialogData get(PlayerCommonConnection connection) {
+    public static DialogData get(PlayerCommonConnection connection, String scriptName) {
         UUID key = keyOf(connection);
-        return key == null ? null : dialogDataMap.get(key);
+        if (key == null || scriptName == null) {
+            return null;
+        }
+        Map<String, DialogData> byScript = dialogDataMap.get(key);
+        return byScript == null ? null : byScript.get(CoreUtilities.toLowerCase(scriptName));
     }
 
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
         dialogDataMap.remove(event.getPlayer().getUniqueId());
+    }
+
+    @EventHandler
+    public void onConnectionClose(PlayerConnectionCloseEvent event) {
+        dialogDataMap.remove(event.getPlayerUniqueId());
     }
 
     public DialogScriptHelper() {

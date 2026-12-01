@@ -38,6 +38,7 @@ import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.*;
+import java.util.regex.Pattern;
 
 import static com.isnsest.denizenutilities.extensions.containers.DialogScriptHelper.mapToConfig;
 
@@ -291,6 +292,8 @@ public class DialogScriptContainer extends ScriptContainer {
     //     message: <text>
     // -->
 
+    private static final Pattern INVALID_KEY_CHARS = Pattern.compile("[^a-z0-9_./-]");
+
     @SuppressWarnings("unchecked")
     public DialogScriptContainer(YamlConfiguration configurationSection, String scriptContainerName) {
         if (configurationSection.contains("procedural")) {
@@ -374,7 +377,7 @@ public class DialogScriptContainer extends ScriptContainer {
             return null;
         }
 
-        return switch (type) {
+        return switch (CoreUtilities.toLowerCase(type)) {
             case "confirm" -> {
                 ActionButton yes = createActionButton("yes", getConfigurationSection("yes"), context);
                 ActionButton no = createActionButton("no", getConfigurationSection("no"), context);
@@ -394,9 +397,9 @@ public class DialogScriptContainer extends ScriptContainer {
 
                 List<Dialog> dialogs = new ArrayList<>();
                 for (String id : getStringList("dialogs")) {
-                    DialogScriptContainer container = ScriptRegistry.getScriptContainer(id);
+                    DialogScriptContainer container = byName(id);
                     if (container == null) {
-                        Debug.echoError("Invalid dialog script: '" + id + "'");
+                        Debug.echoError("Invalid dialog script: '" + id + "' (missing, or not a 'dialog' script)");
                         continue;
                     }
                     Dialog dialog = container.getDialogFrom(context, connection);
@@ -408,7 +411,7 @@ public class DialogScriptContainer extends ScriptContainer {
                 }
                 RegistrySet<@NotNull Dialog> registrySet = RegistrySet.valueSet(RegistryKey.DIALOG, dialogs);
                 DialogListType.Builder dialogList = DialogType.dialogList(registrySet);
-                ActionButton exitButton = createActionButton("exit button", getConfigurationSection("exit button"), context);
+                ActionButton exitButton = createExitButton(context);
                 if (columns != null) {
                     dialogList.columns(columns);
                 }
@@ -426,7 +429,7 @@ public class DialogScriptContainer extends ScriptContainer {
             }
             case "multi" -> {
                 Integer columns = getInt(getContents(), "base.columns", context);
-                ActionButton exitButton = createActionButton("exit button", getConfigurationSection("exit button"), context);
+                ActionButton exitButton = createExitButton(context);
                 List<ActionButton> actionButtons = createActionButtons(context, dialogData.configurationMap.get("buttons"));
                 if (actionButtons == null) {
                     Debug.echoError("Dialog script '" + getName() + "' is missing a required 'buttons'");
@@ -494,7 +497,7 @@ public class DialogScriptContainer extends ScriptContainer {
             baseBuilder.afterAction(afterAction);
         }
 
-        DialogScriptHelper.put(dialogData.connection, dialogData);
+        DialogScriptHelper.put(dialogData.connection, getName(), dialogData);
 
         return baseBuilder.build();
     }
@@ -621,8 +624,29 @@ public class DialogScriptContainer extends ScriptContainer {
     }
 
     @SuppressWarnings("PatternValidation")
-    public Key buttonKey(String buttonId) {
-        return Key.key("denizen", getName().toLowerCase() + "/" + buttonId.toLowerCase());
+    public Key buttonKey(String buttonPath) {
+        return Key.key("denizen", keyPart(getName()) + "/" + keyPart(buttonPath));
+    }
+
+    public static String keyPart(String text) {
+        return INVALID_KEY_CHARS.matcher(CoreUtilities.toLowerCase(text)).replaceAll("_");
+    }
+
+    public static YamlConfiguration findSection(YamlConfiguration parent, String key) {
+        if (parent == null) {
+            return null;
+        }
+        for (StringHolder name : parent.getKeys(false)) {
+            if (keyPart(name.str).equals(key)) {
+                return parent.getConfigurationSection(name.str);
+            }
+        }
+        return null;
+    }
+
+    public static DialogScriptContainer byName(String name) {
+        ScriptContainer container = ScriptRegistry.getScriptContainer(name);
+        return container instanceof DialogScriptContainer dialog ? dialog : null;
     }
 
     private List<ActionButton> createActionButtons(TagContext context, YamlConfiguration buttonsSection) {
@@ -638,6 +662,15 @@ public class DialogScriptContainer extends ScriptContainer {
             }
         }
         return actionButtons;
+    }
+
+    private ActionButton createExitButton(TagContext context) {
+        YamlConfiguration base = getConfigurationSection("base");
+        YamlConfiguration inBase = base == null ? null : base.getConfigurationSection("exit button");
+        if (inBase != null) {
+            return createActionButton("base.exit button", inBase, context);
+        }
+        return createActionButton("exit button", getConfigurationSection("exit button"), context);
     }
 
     private ActionButton createActionButton(String path, YamlConfiguration section, TagContext context) {
@@ -663,7 +696,7 @@ public class DialogScriptContainer extends ScriptContainer {
         }
 
         DialogAction action = null;
-        String type = getString(section, "type", context, "SCRIPT");
+        String type = CoreUtilities.toUpperCase(getString(section, "type", context, "SCRIPT"));
         switch (type) {
             case "SCRIPT" -> action = DialogAction.customClick(buttonKey(path), null);
             case "RUN_COMMAND" -> {
@@ -684,6 +717,7 @@ public class DialogScriptContainer extends ScriptContainer {
                     action = DialogAction.staticAction(ClickEvent.copyToClipboard(text));
                 }
             }
+            default -> Debug.echoError("Dialog script '" + getName() + "' has an unknown button type '" + type + "' in '" + path + "'.");
         }
 
         actionButton.action(action);

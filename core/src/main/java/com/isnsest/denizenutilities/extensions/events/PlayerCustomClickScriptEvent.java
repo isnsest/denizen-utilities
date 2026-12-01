@@ -8,7 +8,6 @@ import com.denizenscript.denizencore.objects.core.JavaReflectedObjectTag;
 import com.denizenscript.denizencore.objects.core.MapTag;
 import com.denizenscript.denizencore.scripts.ScriptEntry;
 import com.denizenscript.denizencore.scripts.ScriptEntryData;
-import com.denizenscript.denizencore.scripts.ScriptRegistry;
 import com.denizenscript.denizencore.scripts.queues.core.InstantQueue;
 import com.isnsest.denizenutilities.extensions.containers.DialogScriptContainer;
 import com.isnsest.denizenutilities.extensions.containers.DialogScriptHelper;
@@ -84,7 +83,7 @@ public class PlayerCustomClickScriptEvent extends ScriptEvent implements Listene
         public void onDialogClick(PlayerCustomClickEvent event) {
             ButtonPathInfo pathInfo = parseButtonKey(event.getIdentifier());
 
-            var dialogData = DialogScriptHelper.get(event.getCommonConnection());
+            var dialogData = DialogScriptHelper.get(event.getCommonConnection(), pathInfo.scriptName());
 
             instance.event = event;
             instance.dialogData = dialogData;
@@ -95,7 +94,10 @@ public class PlayerCustomClickScriptEvent extends ScriptEvent implements Listene
                 return;
             }
 
-            DialogScriptContainer container = ScriptRegistry.getScriptContainerAs(pathInfo.scriptName(), DialogScriptContainer.class);
+            DialogScriptContainer container = DialogScriptContainer.byName(pathInfo.scriptName());
+            if (container == null) {
+                return;
+            }
             YamlConfiguration buttonSection = getButtonSection(container, dialogData, pathInfo.buttonPath());
             if (buttonSection == null) {
                 return;
@@ -179,26 +181,23 @@ public class PlayerCustomClickScriptEvent extends ScriptEvent implements Listene
     }
 
     private static YamlConfiguration getButtonSection(DialogScriptContainer container, DialogScriptHelper.DialogData dialogData, String buttonPath) {
-        if (dialogData == null) {
-            return container == null ? null : container.getConfigurationSection(buttonPath);
-        }
-
         int firstDot = buttonPath.indexOf('.');
         if (firstDot >= 0) {
             String sectionName = buttonPath.substring(0, firstDot);
             String subPath = buttonPath.substring(firstDot + 1);
-            YamlConfiguration parentSection = dialogData.getConfigurationMap().get(sectionName);
-            if (parentSection != null) {
-                return parentSection.getConfigurationSection(subPath);
+            YamlConfiguration parentSection = dialogData != null ? dialogData.getConfigurationMap().get(sectionName) : null;
+            if (parentSection == null) {
+                parentSection = DialogScriptContainer.findSection(container.getContents(), sectionName);
             }
-        } else {
+            return DialogScriptContainer.findSection(parentSection, subPath);
+        }
+        if (dialogData != null) {
             YamlConfiguration section = dialogData.getConfigurationMap().get(buttonPath);
             if (section != null) {
                 return section;
             }
-            return container.getConfigurationSection(buttonPath);
         }
-        return null;
+        return DialogScriptContainer.findSection(container.getContents(), buttonPath);
     }
 
     private static MapTag getInputs(DialogScriptHelper.DialogData dialogData, DialogResponseView responseView) {

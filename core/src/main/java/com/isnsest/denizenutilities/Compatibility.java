@@ -6,7 +6,14 @@ import net.md_5.bungee.api.ChatColor;
 
 public abstract class Compatibility {
 
-    private static Compatibility instance;
+    private static final Compatibility DEFAULT = new Compatibility() {
+        @Override
+        public Component parse(String text) {
+            return defaultParse(text);
+        }
+    };
+
+    private static Compatibility instance = DEFAULT;
 
     public static void init() {
         try {
@@ -15,7 +22,8 @@ public abstract class Compatibility {
 
             clazz.getMethod("init").invoke(obj);
             instance = (Compatibility) obj;
-        } catch (Exception ignored) {}
+        } catch (Throwable ignored) {
+        }
     }
 
     public static Compatibility get() {

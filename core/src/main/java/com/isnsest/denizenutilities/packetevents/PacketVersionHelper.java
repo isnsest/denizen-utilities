@@ -60,7 +60,7 @@ public class PacketVersionHelper {
     }
 
     public static ClientVersion getByUUID(UUID uuid) {
-        if (uuid == null) return null;
+        if (uuid == null || !PacketEventsManager.isAvailable()) return null;
         ProtocolManager pm = PacketEvents.getAPI().getProtocolManager();
         Object channel = pm.getChannel(uuid);
         User user = channel != null ? pm.getUser(channel) : null;

@@ -6,6 +6,7 @@ import com.denizenscript.denizencore.objects.ObjectFetcher;
 import com.isnsest.denizenutilities.bridges.BridgeLoader;
 import com.isnsest.denizenutilities.extensions.commands.ShowDialogCommand;
 import com.isnsest.denizenutilities.extensions.containers.DialogScriptContainer;
+import com.isnsest.denizenutilities.extensions.containers.DialogScriptHelper;
 import com.isnsest.denizenutilities.extensions.events.PlayerConnectionConfigureEvent;
 import com.isnsest.denizenutilities.extensions.events.PlayerCustomClickScriptEvent;
 import com.isnsest.denizenutilities.extensions.events.ResourcePackStatusConfigureEvent;
@@ -52,6 +53,7 @@ public class DenizenUtilities extends JavaPlugin {
         //
 
         Bukkit.getPluginManager().registerEvents(new PlayerCustomClickScriptEvent.DialogEvents(), this);
+        Bukkit.getPluginManager().registerEvents(new DialogScriptHelper(), this);
     }
 
     private void registerMetrics() {
@@ -86,10 +88,8 @@ public class DenizenUtilities extends JavaPlugin {
 
         PacketEventsManager.init();
 
-        if (NMSHandler.initialize()) {
-            if (getConfig().getBoolean("fixes.fakeinternaldata", false)) {
-                NMSHandler.instance.patchEntityHelper();
-            }
+        if (NMSHandler.initialize() && getConfig().getBoolean("fixes.fakeinternaldata", false)) {
+            NMSHandler.instance.patchEntityHelper();
         }
 
         int loadedBridges = BridgeLoader.loadAll();

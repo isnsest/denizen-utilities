@@ -3,7 +3,6 @@ package com.isnsest.denizenutilities.extensions.properties;
 import com.denizenscript.denizen.objects.PlayerTag;
 import com.denizenscript.denizen.tags.BukkitTagContext;
 import com.denizenscript.denizencore.objects.core.ElementTag;
-import com.denizenscript.denizencore.scripts.ScriptRegistry;
 import com.isnsest.denizenutilities.extensions.containers.DialogScriptContainer;
 import com.isnsest.denizenutilities.extensions.objects.ConnectionTag;
 import com.isnsest.denizenutilities.packetevents.PacketVersionHelper;
@@ -54,9 +53,9 @@ public class PlayerExtensions {
         PlayerTag.registerOnlineOnlyMechanism("show_dialog", ElementTag.class, (object, mechanism, input) -> {
             BukkitTagContext context = (BukkitTagContext) mechanism.context;
             context.player = new PlayerTag(object.getPlayerEntity());
-            DialogScriptContainer container = ScriptRegistry.getScriptContainer(input.asString());
+            DialogScriptContainer container = DialogScriptContainer.byName(input.asString());
             if (container == null) {
-                mechanism.echoError("Invalid dialog script: '" + input.asString() + "'");
+                mechanism.echoError("Invalid dialog script: '" + input.asString() + "' (missing, or not a 'dialog' script)");
                 return;
             }
             container.showTo(object.getPlayerEntity().getConnection(), context);

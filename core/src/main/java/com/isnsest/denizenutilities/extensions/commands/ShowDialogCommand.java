@@ -1,5 +1,6 @@
 package com.isnsest.denizenutilities.extensions.commands;
 
+import com.denizenscript.denizen.objects.PlayerTag;
 import com.denizenscript.denizen.utilities.Utilities;
 import com.denizenscript.denizencore.objects.ObjectTag;
 import com.denizenscript.denizencore.objects.core.ListTag;
@@ -51,6 +52,11 @@ public class ShowDialogCommand extends AbstractCommand {
             Debug.echoError("Invalid dialog script: '" + dialog.getName() + "'.");
             return;
         }
+        PlayerTag player = Utilities.getEntryPlayer(scriptEntry);
+        if (player == null || !player.isOnline()) {
+            Debug.echoError(scriptEntry, "showdialog needs a linked online player.");
+            return;
+        }
         if (definitions != null) {
             DefinitionProvider provider = scriptEntry.context.definitionProvider;
             List<String> definition_names = null;
@@ -69,6 +75,6 @@ public class ShowDialogCommand extends AbstractCommand {
                 x++;
             }
         }
-        container.showTo(Utilities.getEntryPlayer(scriptEntry).getPlayerEntity().getConnection(), scriptEntry.context);
+        container.showTo(player.getPlayerEntity().getConnection(), scriptEntry.context);
     }
 }
