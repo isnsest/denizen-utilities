@@ -32,6 +32,10 @@ public abstract class Compatibility {
 
     public abstract Component parse(String text);
 
+    public boolean isDenizenM() {
+        return false;
+    }
+
     public static Component defaultParse(String text) {
         return PaperModule.parseFormattedText(text, ChatColor.WHITE);
     }

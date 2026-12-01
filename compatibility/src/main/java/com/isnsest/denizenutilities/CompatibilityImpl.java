@@ -25,4 +25,9 @@ public class CompatibilityImpl extends Compatibility {
 
         return defaultParse(text);
     }
+
+    @Override
+    public boolean isDenizenM() {
+        return type == DenizenType.DENIZENM;
+    }
 }

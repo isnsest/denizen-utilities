@@ -5,6 +5,7 @@ import com.denizenscript.denizencore.objects.core.ElementTag;
 import com.denizenscript.denizencore.objects.core.MapTag;
 import com.denizenscript.denizencore.utilities.debugging.Debug;
 import com.denizenscript.denizencore.utilities.text.StringHolder;
+import com.isnsest.denizenutilities.Compatibility;
 import com.isnsest.denizenutilities.nms.BiomeAttributes;
 
 import java.util.Map;
@@ -16,6 +17,10 @@ public class BiomeExtensions {
     private static final String UNSUPPORTED = "Biome attributes are not supported on this server version (denizen-utilities).";
 
     public static void register() {
+        if (Compatibility.get().isDenizenM()) {
+            return;
+        }
+
         // <--[tag]
         // @attribute <BiomeTag.attribute[<name>]>
         // @returns ObjectTag
