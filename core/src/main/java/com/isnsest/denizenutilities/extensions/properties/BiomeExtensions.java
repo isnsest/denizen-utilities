@@ -3,9 +3,9 @@ package com.isnsest.denizenutilities.extensions.properties;
 import com.denizenscript.denizencore.objects.ObjectTag;
 import com.denizenscript.denizencore.objects.core.ElementTag;
 import com.denizenscript.denizencore.objects.core.MapTag;
+import com.denizenscript.denizencore.utilities.debugging.Debug;
 import com.denizenscript.denizencore.utilities.text.StringHolder;
-import com.isnsest.denizenutilities.nms.NMSHandler;
-import com.isnsest.denizenutilities.nms.helpers.BiomeHelper;
+import com.isnsest.denizenutilities.nms.BiomeAttributes;
 
 import java.util.Map;
 
@@ -28,12 +28,13 @@ public class BiomeExtensions {
         // Example: <player.location.biome.attribute[sky_color]>
         // -->
         tagProcessor.registerTag(ObjectTag.class, ElementTag.class, "attribute", (attribute, object, input) -> {
-            BiomeHelper helper = NMSHandler.biomeHelper;
-            if (helper == null) {
+            try {
+                return BiomeAttributes.get(object.getBiome(), input.asString());
+            } catch (ReflectiveOperationException | LinkageError e) {
                 attribute.echoError(UNSUPPORTED);
+                Debug.echoError(e);
                 return null;
             }
-            return helper.getAttribute(object.getBiome(), input.asString());
         });
 
         // <--[mechanism]
@@ -52,13 +53,13 @@ public class BiomeExtensions {
         // - adjust <biome[plains]> attribute:[sky_color=red;fog_color=<color[green]>]
         // -->
         tagProcessor.registerMechanism("attribute", false, MapTag.class, (object, mechanism, input) -> {
-            BiomeHelper helper = NMSHandler.biomeHelper;
-            if (helper == null) {
+            try {
+                for (Map.Entry<StringHolder, ObjectTag> entry : input.entrySet()) {
+                    BiomeAttributes.set(object.getBiome(), entry.getKey().str, entry.getValue());
+                }
+            } catch (ReflectiveOperationException | LinkageError e) {
                 mechanism.echoError(UNSUPPORTED);
-                return;
-            }
-            for (Map.Entry<StringHolder, ObjectTag> entry : input.entrySet()) {
-                helper.setAttribute(object.getBiome(), entry.getKey().str, entry.getValue());
+                Debug.echoError(e);
             }
         });
     }

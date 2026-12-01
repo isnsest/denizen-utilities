@@ -15,7 +15,6 @@ import com.isnsest.denizenutilities.extensions.properties.UtilExtensions;
 import com.isnsest.denizenutilities.packetevents.PacketEventsManager;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
-import com.isnsest.denizenutilities.nms.NMSHandler;
 import com.denizenscript.denizencore.scripts.ScriptRegistry;
 import com.denizenscript.denizencore.utilities.debugging.Debug;
 import com.isnsest.denizenutilities.extensions.properties.BiomeExtensions;
@@ -79,7 +78,6 @@ public class DenizenUtilities extends JavaPlugin {
         instance = this;
 
         Debug.log("denizen-utilities", "Loading...");
-        saveDefaultConfig();
 
         Compatibility.init();
 
@@ -87,10 +85,6 @@ public class DenizenUtilities extends JavaPlugin {
         registerMetrics();
 
         PacketEventsManager.init();
-
-        if (NMSHandler.initialize() && getConfig().getBoolean("fixes.fakeinternaldata", false)) {
-            NMSHandler.instance.patchEntityHelper();
-        }
 
         int loadedBridges = BridgeLoader.loadAll();
 

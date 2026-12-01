@@ -200,7 +200,6 @@
     <div class="nav-group">
         <div class="nav-label">General</div>
         <a class="nav-item active" data-tab="tab-overview">Overview</a>
-        <a class="nav-item" data-tab="tab-config">Configuration</a>
     </div>
 
     <div class="nav-group">
@@ -398,33 +397,6 @@
                     <div class="spec-key"><span class="name-label">LiteBans</span><span class="badge b-opt">Optional</span></div>
                     <div class="spec-val">Events for bans, unbans, mutes, unmutes, kicks, warnings and LiteBans broadcasts.</div>
                 </div>
-            </div>
-        </div>
-
-        <!-- ===== CONFIGURATION ===== -->
-        <div id="tab-config" class="tab-panel">
-            <div class="breadcrumb">General <i class="fas fa-chevron-right"></i> <span>Configuration</span></div>
-            <h1>Plugin Configuration</h1>
-            <p class="subtitle">Global settings and fixes available in the plugin's <code>config.yml</code> file.</p>
-
-            <h2>Fixes & Patches</h2>
-            <div class="spec-container">
-                <div class="spec-row">
-                    <div class="spec-key">
-                        <span class="name-label">fixes.fakeinternaldata</span>
-                        <div class="badge b-opt">Boolean</div>
-                    </div>
-                    <div class="spec-val">
-                        Enables a patch for Denizen's <code>fakeinternaldata</code> command on Minecraft 1.21 and higher.
-                        This patch is provided because the Denizen developers still haven't fixed this command on newer game versions. Default is <code>false</code>.
-                    </div>
-                </div>
-            </div>
-
-            <div class="code-block">
-                <div class="code-header"><span class="code-title">config.yml</span></div>
-                <pre><span class="s-k">fixes:</span>
-  <span class="s-k">fakeinternaldata:</span> <span class="s-v">false</span></pre>
             </div>
         </div>
 
