@@ -13,7 +13,8 @@ public class BridgeLoader {
             new BridgeEntry("SkinsRestorer", "com.isnsest.denizenutilities.bridges.skinsrestorer.SkinsRestorerModule"),
             new BridgeEntry("BetterModel", "com.isnsest.denizenutilities.bridges.bettermodel.BetterModelModule"),
             new BridgeEntry("DiscordSRV", "com.isnsest.denizenutilities.bridges.discordsrv.DiscordSRVModule"),
-            new BridgeEntry("LiteBans", "com.isnsest.denizenutilities.bridges.litebans.LiteBansModule")
+            new BridgeEntry("LiteBans", "com.isnsest.denizenutilities.bridges.litebans.LiteBansModule"),
+            new BridgeEntry("packetevents", "com.isnsest.denizenutilities.bridges.packetevents.PacketEventsModule")
     );
 
     public static int loadAll() {

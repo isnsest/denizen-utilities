@@ -397,6 +397,10 @@
                     <div class="spec-key"><span class="name-label">LiteBans</span><span class="badge b-opt">Optional</span></div>
                     <div class="spec-val">Events for bans, unbans, mutes, unmutes, kicks, warnings and LiteBans broadcasts.</div>
                 </div>
+                <div class="spec-row">
+                    <div class="spec-key"><span class="name-label">PacketEvents</span><span class="badge b-opt">Optional</span></div>
+                    <div class="spec-val">Client version tags: <code>&lt;PlayerTag.version&gt;</code>, <code>&lt;ConnectionTag.version&gt;</code>, <code>&lt;util.client_version_by_address[...]&gt;</code>.</div>
+                </div>
             </div>
         </div>
 
@@ -853,7 +857,8 @@
                     <div class="spec-val">
                         Returns the client release version name (such as "1.21.1" or "26.2") associated with this connection.<br>
                         Append <code>.protocol</code> (as in <code>&lt;ConnectionTag.version.protocol&gt;</code>) to return the numeric protocol version ID instead (e.g. <code>767</code>).<br>
-                        Works seamlessly during both the configuration stage (before player spawn) and normal gameplay.
+                        Works seamlessly during both the configuration stage (before player spawn) and normal gameplay.<br>
+                        Requires PacketEvents.
                     </div>
                 </div>
             </div>
@@ -902,7 +907,8 @@
                     <div class="spec-key"><span class="name-label">&lt;PlayerTag.version&gt;</span><span class="badge b-tag">ElementTag</span></div>
                     <div class="spec-val">
                         Returns the client release version name (such as "1.21.1" or "26.2") of this online player.<br>
-                        Append <code>.protocol</code> (as in <code>&lt;PlayerTag.version.protocol&gt;</code>) to return the numeric protocol version ID instead (e.g. <code>767</code>).
+                        Append <code>.protocol</code> (as in <code>&lt;PlayerTag.version.protocol&gt;</code>) to return the numeric protocol version ID instead (e.g. <code>767</code>).<br>
+                        Requires PacketEvents.
                     </div>
                 </div>
             </div>
@@ -935,7 +941,8 @@
                     </div>
                     <div class="spec-val">
                         Returns the raw client release version name (such as <code>"1.21.1"</code> or <code>"26.2"</code>) for the specified IP address.<br>
-                        Append <code>.protocol</code> to return the numeric protocol version ID instead (e.g. <code>767</code>).
+                        Append <code>.protocol</code> to return the numeric protocol version ID instead (e.g. <code>767</code>).<br>
+                        Requires PacketEvents.
                     </div>
                 </div>
             </div>

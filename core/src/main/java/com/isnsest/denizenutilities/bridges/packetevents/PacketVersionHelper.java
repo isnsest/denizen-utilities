@@ -1,4 +1,4 @@
-package com.isnsest.denizenutilities.packetevents;
+package com.isnsest.denizenutilities.bridges.packetevents;
 
 import com.denizenscript.denizencore.objects.core.ElementTag;
 import com.denizenscript.denizencore.tags.Attribute;
@@ -60,7 +60,7 @@ public class PacketVersionHelper {
     }
 
     public static ClientVersion getByUUID(UUID uuid) {
-        if (uuid == null || !PacketEventsManager.isAvailable()) return null;
+        if (uuid == null) return null;
         ProtocolManager pm = PacketEvents.getAPI().getProtocolManager();
         Object channel = pm.getChannel(uuid);
         User user = channel != null ? pm.getUser(channel) : null;

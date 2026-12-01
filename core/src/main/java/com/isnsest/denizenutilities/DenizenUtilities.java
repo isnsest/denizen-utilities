@@ -11,8 +11,6 @@ import com.isnsest.denizenutilities.extensions.events.PlayerConnectionConfigureE
 import com.isnsest.denizenutilities.extensions.events.PlayerCustomClickScriptEvent;
 import com.isnsest.denizenutilities.extensions.events.ResourcePackStatusConfigureEvent;
 import com.isnsest.denizenutilities.extensions.objects.ConnectionTag;
-import com.isnsest.denizenutilities.extensions.properties.UtilExtensions;
-import com.isnsest.denizenutilities.packetevents.PacketEventsManager;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
 import com.denizenscript.denizencore.scripts.ScriptRegistry;
@@ -33,7 +31,6 @@ public class DenizenUtilities extends JavaPlugin {
     private void register() {
         PlayerExtensions.register();
         BiomeExtensions.register();
-        UtilExtensions.register();
 
         ScriptRegistry._registerType("dialog", DialogScriptContainer.class);
 
@@ -69,11 +66,6 @@ public class DenizenUtilities extends JavaPlugin {
     }
 
     @Override
-    public void onLoad() {
-        PacketEventsManager.load(this);
-    }
-
-    @Override
     public void onEnable() {
         instance = this;
 
@@ -84,16 +76,9 @@ public class DenizenUtilities extends JavaPlugin {
         register();
         registerMetrics();
 
-        PacketEventsManager.init();
-
         int loadedBridges = BridgeLoader.loadAll();
 
         Debug.log("denizen-utilities", "Loaded successfully! <A>" + loadedBridges
                 + "<W> plugin bridge(s) loaded (of <A>" + BridgeLoader.getTotalAvailable() + "<W> available)");
-    }
-
-    @Override
-    public void onDisable() {
-        PacketEventsManager.terminate();
     }
 }
