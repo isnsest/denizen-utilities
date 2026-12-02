@@ -1,141 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Denizen Utilities</title>
+<meta name="description" content="Documentation for denizen-utilities, a Denizen add-on for Paper: dialogs, the connection phase, biome attributes and plugin bridges.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
 <style>
     :root {
-        --bg-page: #09090b;
-        --bg-sidebar: #09090b;
-        --bg-card: #121214;
-        --bg-code: #000000;
-        --border: #27272a;
-        --border-bright: #3f3f46;
-        --text-primary: #fafafa;
-        --text-secondary: #a1a1aa;
-        --text-muted: #52525b;
+        --bg-page: #0f1218;
+        --bg-sidebar: #12151c;
+        --bg-card: #151922;
+        --bg-key: #181d27;
+        --bg-code: #0b0e13;
+        --border: #232937;
+        --border-bright: #323a4b;
+        --text-primary: #e9edf4;
+        --text-secondary: #a3adbe;
+        --text-muted: #6b7486;
 
-        --accent: #3b82f6;
-        --accent-glow: rgba(59, 130, 246, 0.15);
+        --accent: #82a8ff;
+        --accent-glow: rgba(130, 168, 255, 0.12);
 
-        /* Badges colors */
-        --c-req-bg: rgba(239, 68, 68, 0.1); --c-req-text: #f87171;
-        --c-opt-bg: rgba(161, 161, 170, 0.1); --c-opt-text: #a1a1aa;
-        --c-root-bg: rgba(168, 85, 247, 0.1); --c-root-text: #c084fc;
-        --c-det-bg: rgba(245, 158, 11, 0.1); --c-det-text: #fbbf24;
-        --c-tag-bg: rgba(59, 130, 246, 0.1); --c-tag-text: #60a5fa;
-        --c-mech-bg: rgba(16, 185, 129, 0.1); --c-mech-text: #34d399;
+        --c-req-bg: rgba(248, 113, 113, 0.12); --c-req-text: #fca5a5;
+        --c-opt-bg: rgba(163, 173, 190, 0.12); --c-opt-text: #b8c0ce;
+        --c-root-bg: rgba(192, 132, 252, 0.12); --c-root-text: #d8b4fe;
+        --c-det-bg: rgba(251, 191, 36, 0.12); --c-det-text: #fcd34d;
+        --c-tag-bg: rgba(130, 168, 255, 0.12); --c-tag-text: #a9c2ff;
+        --c-mech-bg: rgba(52, 211, 153, 0.12); --c-mech-text: #6ee7b7;
 
-        --sidebar-width: 280px;
+        --sidebar-width: 272px;
+        --radius: 10px;
+        --font-ui: 'Instrument Sans', system-ui, sans-serif;
+        --font-code: 'JetBrains Mono', ui-monospace, monospace;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-padding-top: 1rem; }
     body {
-        font-family: 'Plus Jakarta Sans', sans-serif;
-        background-color: var(--bg-page);
+        font-family: var(--font-ui);
+        background: var(--bg-page);
         color: var(--text-primary);
-        display: flex;
         min-height: 100vh;
         line-height: 1.6;
         -webkit-font-smoothing: antialiased;
         overflow-y: scroll;
     }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
 
-    /* Sidebar Navigation */
+    .topbar { display: none; }
+
     aside {
         width: var(--sidebar-width);
         height: 100vh;
         position: fixed;
+        inset: 0 auto 0 0;
         background: var(--bg-sidebar);
         border-right: 1px solid var(--border);
-        padding: 1.5rem;
-        display: flex;
-        flex-direction: column;
+        padding: 1.5rem 1rem 2rem;
         overflow-y: auto;
         z-index: 100;
     }
 
     .logo {
-        font-size: 1.1rem; font-weight: 800; letter-spacing: -0.02em;
-        margin-bottom: 2rem; display: flex; align-items: center; gap: 12px; color: #fff;
+        font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em;
+        margin: 0 0.5rem 1.75rem; display: flex; align-items: center; gap: 10px; color: var(--text-primary);
     }
     .logo i { color: var(--accent); }
 
-    .nav-group { margin-bottom: 1.5rem; }
+    .nav-group { margin-bottom: 1.25rem; }
     .nav-label {
-        font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
-        color: var(--text-muted); letter-spacing: 0.05em;
-        margin-bottom: 0.75rem; padding-left: 0.5rem;
+        font-size: 0.78rem; font-weight: 600; color: var(--text-muted);
+        margin-bottom: 0.35rem; padding-left: 0.75rem;
     }
 
     .nav-item {
-        display: flex; align-items: center; padding: 0.5rem 0.75rem;
+        position: relative; display: flex; align-items: center; padding: 0.4rem 0.75rem;
         color: var(--text-secondary); text-decoration: none;
-        font-size: 0.85rem; font-weight: 500; border-radius: 8px;
-        transition: all 0.2s; cursor: pointer; margin-bottom: 2px;
+        font-size: 0.875rem; font-weight: 500; border-radius: 7px;
+        cursor: pointer; margin-bottom: 1px;
     }
-    .nav-item:hover { color: #fff; background: rgba(255,255,255,0.05); }
-    .nav-item.active { color: var(--accent); background: var(--accent-glow); font-weight: 600; }
+    .nav-item:hover { color: var(--text-primary); background: rgba(255,255,255,0.04); }
+    .nav-item.active { color: var(--text-primary); background: var(--accent-glow); }
+    .nav-item.active::before {
+        content: ""; position: absolute; left: 0; top: 7px; bottom: 7px;
+        width: 2px; border-radius: 2px; background: var(--accent);
+    }
 
-    /* Folders (Accordions) */
-    .folder-btn {
+    .folder-btn, .sub-folder-btn {
         display: flex; align-items: center; justify-content: space-between;
         width: 100%; border: none; background: none; color: var(--text-secondary);
-        padding: 0.5rem 0.75rem; font-size: 0.85rem; font-weight: 600; cursor: pointer;
-        border-radius: 8px; transition: all 0.2s;
+        font-family: inherit; cursor: pointer; text-align: left;
     }
-    .folder-btn:hover { color: #fff; background: rgba(255,255,255,0.05); }
-    .folder-content {
-        margin-left: 1.25rem; border-left: 1px solid var(--border);
-        padding-left: 0.5rem; display: none; margin-top: 2px; margin-bottom: 4px;
+    .folder-btn { padding: 0.4rem 0.75rem; font-size: 0.875rem; font-weight: 600; border-radius: 7px; }
+    .folder-btn:hover, .sub-folder-btn:hover { color: var(--text-primary); background: rgba(255,255,255,0.04); }
+    .sub-folder-btn { font-size: 0.8rem; padding: 0.35rem 0.75rem; font-weight: 600; border-radius: 6px; }
+    .folder-content, .sub-folder-content {
+        border-left: 1px solid var(--border); padding-left: 0.4rem; display: none; margin: 2px 0 4px;
     }
-    .folder-content.open { display: block; }
-    .sub-folder-btn {
-        font-size: 0.8rem; padding: 0.4rem 0.75rem; color: var(--text-secondary);
-        display: flex; justify-content: space-between; align-items: center;
-        width: 100%; background: none; border: none; cursor: pointer; font-weight: 600;
-    }
-    .sub-folder-btn:hover { color: #fff; }
-    .sub-folder-content {
-        margin-left: 0.5rem; border-left: 1px solid var(--border);
-        padding-left: 0.5rem; display: none; margin-top: 2px;
-    }
-    .sub-folder-content.open { display: block; }
-    .sub-folder-content .nav-item { font-size: 0.75rem; font-family: 'JetBrains Mono', monospace; padding: 0.35rem 0.75rem; }
+    .folder-content { margin-left: 1.1rem; }
+    .sub-folder-content { margin-left: 0.75rem; }
+    .folder-content.open, .sub-folder-content.open { display: block; }
+    .sub-folder-content .nav-item { font-size: 0.78rem; font-family: var(--font-code); padding: 0.3rem 0.75rem; }
 
-    .chevron { font-size: 0.65rem; transition: transform 0.2s; color: var(--text-muted); }
+    .chevron { font-size: 0.6rem; transition: transform 0.15s; color: var(--text-muted); }
     .rotated { transform: rotate(90deg); }
 
-    /* Main Content Area */
     main {
-        margin-left: var(--sidebar-width); flex: 1;
-        padding: 4rem 5%; display: flex; justify-content: center;
+        margin-left: var(--sidebar-width);
+        padding: 3.5rem clamp(1.25rem, 5vw, 4rem) 6rem;
+        display: flex; justify-content: center;
     }
-    .container { width: 100%; max-width: 900px; position: relative; }
+    .container { width: 100%; max-width: 860px; }
 
-    .tab-panel { display: none; animation: fadeIn 0.3s ease forwards; opacity: 0; transform: translateY(10px); }
-    .tab-panel.active { display: block; }
-    @keyframes fadeIn { to { opacity: 1; transform: translateY(0); } }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.12s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
-    .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
-    .breadcrumb span { color: var(--accent); }
-    .breadcrumb i { font-size: 0.7rem; }
+    .breadcrumb {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+        font-size: 0.82rem; color: var(--text-muted); margin-bottom: 0.6rem; font-weight: 500;
+    }
+    .breadcrumb span { color: var(--text-secondary); }
+    .breadcrumb i { font-size: 0.55rem; opacity: 0.7; }
 
-    h1 { font-size: 2.5rem; font-weight: 800; letter-spacing: -0.04em; margin-bottom: 1rem; line-height: 1.1; }
-    .subtitle { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 3rem; }
-    h2 { font-size: 1.5rem; font-weight: 700; margin: 3rem 0 1.5rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border); color: #fff; }
-    h3 { font-size: 1.1rem; font-weight: 600; margin: 2rem 0 1rem; color: #fff; }
-    p { color: var(--text-secondary); margin-bottom: 1.5rem; }
+    h1 { font-size: clamp(1.9rem, 4vw, 2.4rem); font-weight: 700; letter-spacing: -0.025em; margin-bottom: 0.75rem; line-height: 1.15; overflow-wrap: anywhere; }
+    .subtitle { font-size: 1.05rem; color: var(--text-secondary); margin-bottom: 2.5rem; max-width: 68ch; }
+    h2 { font-size: 1.3rem; font-weight: 650; letter-spacing: -0.01em; margin: 2.75rem 0 1rem; color: var(--text-primary); }
+    h3 { font-size: 1.05rem; font-weight: 600; margin: 2rem 0 0.85rem; color: var(--text-primary); }
+    p { color: var(--text-secondary); margin-bottom: 1.25rem; max-width: 72ch; }
 
-    /* Specifications Table */
-    .spec-container { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 2rem; overflow: hidden; }
+    .spec-container { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 2rem; overflow: hidden; }
     .spec-row { display: flex; border-bottom: 1px solid var(--border); }
     .spec-row:last-child { border-bottom: none; }
-    .spec-key { flex: 0 0 240px; padding: 1.25rem 1.5rem; background: rgba(255,255,255,0.015); border-right: 1px solid var(--border); }
-    .spec-val { flex: 1; padding: 1.25rem 1.5rem; color: var(--text-secondary); font-size: 0.9rem; }
-    .name-label { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 0.85rem; color: #fff; display: block; margin-bottom: 0.4rem; }
+    .spec-key { flex: 0 0 250px; padding: 1rem 1.25rem; background: var(--bg-key); border-right: 1px solid var(--border); min-width: 0; }
+    .spec-val { flex: 1; padding: 1rem 1.25rem; color: var(--text-secondary); font-size: 0.92rem; min-width: 0; }
+    .name-label { font-family: var(--font-code); font-weight: 700; font-size: 0.82rem; color: var(--text-primary); display: block; margin-bottom: 0.35rem; overflow-wrap: anywhere; }
 
-    /* Badges */
-    .badge { display: inline-flex; padding: 2px 8px; border-radius: 4px; font-size: 0.7rem; font-family: 'JetBrains Mono', monospace; font-weight: 700; }
+    .badge { display: inline-flex; padding: 1px 7px; border-radius: 5px; font-size: 0.7rem; font-family: var(--font-code); font-weight: 500; }
     .b-req { background: var(--c-req-bg); color: var(--c-req-text); }
     .b-opt { background: var(--c-opt-bg); color: var(--c-opt-text); }
     .b-root { background: var(--c-root-bg); color: var(--c-root-text); }
@@ -143,58 +150,101 @@
     .b-tag { background: var(--c-tag-bg); color: var(--c-tag-text); }
     .b-mech { background: var(--c-mech-bg); color: var(--c-mech-text); }
 
-    /* Code Blocks */
-    code { font-family: 'JetBrains Mono', monospace; background: rgba(255,255,255,0.08); padding: 0.15em 0.4em; border-radius: 4px; font-size: 0.85em; color: #e2e8f0; }
-    .code-block { background: #000; border: 1px solid var(--border); border-radius: 12px; margin: 1.5rem 0; position: relative; }
-    .code-header { padding: 0.75rem 1.25rem; background: rgba(255,255,255,0.02); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; border-radius: 12px 12px 0 0; }
-    .code-title { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--text-muted); }
-    pre { padding: 1.5rem; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: #cbd5e1; line-height: 1.6; }
-    .s-k { color: #f472b6; } .s-v { color: #38bdf8; } .s-s { color: #a7f3d0; } .s-c { color: #64748b; font-style: italic; }
+    code { font-family: var(--font-code); background: rgba(255,255,255,0.06); padding: 0.1em 0.35em; border-radius: 4px; font-size: 0.86em; color: #dde3ee; overflow-wrap: anywhere; }
+    .code-block { background: var(--bg-code); border: 1px solid var(--border); border-radius: var(--radius); margin: 1.5rem 0; overflow: hidden; }
+    .code-header { padding: 0.6rem 1rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+    .code-title { font-family: var(--font-ui); font-size: 0.8rem; font-weight: 600; color: var(--text-muted); }
+    pre { padding: 1.25rem; overflow-x: auto; font-family: var(--font-code); font-size: 0.84rem; color: #cfd6e2; line-height: 1.65; }
+    .s-k { color: #f0a6ca; } .s-v { color: #8cc8ff; } .s-s { color: #a8e6c8; } .s-c { color: #6b7486; font-style: italic; }
 
-    .btn-copy { background: transparent; border: 1px solid var(--border); color: var(--text-secondary); padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; cursor: pointer; transition: 0.2s; }
-    .btn-copy:hover { color: #fff; border-color: var(--border-bright); }
+    .btn-copy { background: transparent; border: 1px solid var(--border); color: var(--text-secondary); padding: 3px 10px; border-radius: 6px; font-family: var(--font-ui); font-size: 0.75rem; cursor: pointer; }
+    .btn-copy:hover { color: var(--text-primary); border-color: var(--border-bright); }
 
-    .example-preview { margin-top: 2rem; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--bg-card); }
+    .example-preview { margin-top: 2rem; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--bg-card); }
     .example-preview img { display: block; width: 100%; height: auto; }
 
-    .signature { background: var(--bg-code); border: 1px solid var(--border-bright); padding: 1.25rem; border-radius: 12px; font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; margin-bottom: 1.5rem; color: #e2e8f0; box-shadow: 0 4px 20px rgba(0,0,0,0.3); }
-    .sig-cmd { color: #38bdf8; font-weight: 700; }
-    .sig-return { color: #a7f3d0; }
-    .sig-opt { color: #64748b; font-style: italic; }
+    .signature {
+        background: var(--bg-code); border: 1px solid var(--border); border-left: 2px solid var(--accent);
+        padding: 1rem 1.25rem; border-radius: var(--radius); font-family: var(--font-code); font-size: 0.88rem;
+        margin-bottom: 1.5rem; color: #dde3ee; overflow-x: auto;
+    }
+    .sig-cmd { color: #8cc8ff; font-weight: 700; }
+    .sig-arg { color: #dde3ee; }
+    .sig-return { color: #a8e6c8; }
+    .sig-opt { color: var(--text-muted); font-style: italic; }
 
     .alert-deprecated {
-        background: rgba(239, 68, 68, 0.1);
-        border: 1px solid #ef4444;
-        color: #fca5a5;
-        padding: 1.25rem 1.5rem;
-        border-radius: 12px;
-        margin-bottom: 2rem;
-        display: flex;
-        align-items: center;
-        gap: 16px;
-        font-weight: 600;
+        background: rgba(248, 113, 113, 0.08); border: 1px solid rgba(248, 113, 113, 0.35); color: #fca5a5;
+        padding: 1rem 1.25rem; border-radius: var(--radius); margin-bottom: 2rem;
+        display: flex; align-items: center; gap: 14px; font-weight: 500;
     }
-    .alert-deprecated i { font-size: 2rem; color: #ef4444; }
-    .alert-deprecated span { display: block; font-size: 1.1rem; color: #fff; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 800; }
+    .alert-deprecated i { font-size: 1.5rem; color: #f87171; }
+    .alert-deprecated span { display: block; font-size: 1rem; color: var(--text-primary); margin-bottom: 2px; font-weight: 700; }
     .alert-deprecated p { margin: 0; color: #fca5a5; font-size: 0.9rem; line-height: 1.5; }
 
     .info-box {
-        background: rgba(59, 130, 246, 0.08);
-        border: 1px solid rgba(59, 130, 246, 0.25);
-        color: #93c5fd;
-        padding: 1.25rem 1.5rem;
-        border-radius: 12px;
-        margin-bottom: 1.5rem;
+        background: var(--accent-glow); border: 1px solid rgba(130, 168, 255, 0.25); color: #c3d4ff;
+        padding: 1rem 1.25rem; border-radius: var(--radius); margin-bottom: 1.5rem;
     }
-    .info-box strong { color: #fff; }
+    .info-box strong { color: var(--text-primary); }
+
+    .bridge-list { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
+    .bridge-list a {
+        display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.5rem 0.9rem;
+        border: 1px solid var(--border); border-radius: 999px; background: var(--bg-card);
+        color: var(--text-primary); text-decoration: none; font-weight: 600; font-size: 0.92rem;
+    }
+    .bridge-list a:hover { border-color: var(--border-bright); background: var(--bg-key); }
+
+    .nav-backdrop { display: none; }
 
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
     ::-webkit-scrollbar-thumb:hover { background: var(--border-bright); }
-</style>
 
-<aside>
+    @media (max-width: 900px) {
+        .topbar {
+            display: flex; align-items: center; justify-content: space-between;
+            position: sticky; top: 0; z-index: 90; height: 56px; padding: 0 1rem;
+            background: rgba(15, 18, 24, 0.92); backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+        }
+        .topbar .logo { margin: 0; }
+        .menu-btn {
+            display: inline-flex; align-items: center; gap: 8px; padding: 0.45rem 0.8rem;
+            border: 1px solid var(--border); border-radius: 8px; background: var(--bg-card);
+            color: var(--text-primary); font-family: inherit; font-size: 0.9rem; font-weight: 600; cursor: pointer;
+        }
+        aside { transform: translateX(-100%); transition: transform 0.2s ease-out; width: min(84vw, var(--sidebar-width)); }
+        aside > .logo { display: none; }
+        body.nav-open aside { transform: none; }
+        body.nav-open .nav-backdrop { display: block; position: fixed; inset: 0; z-index: 95; background: rgba(0, 0, 0, 0.5); }
+        body.nav-open { overflow: hidden; }
+        main { margin-left: 0; padding: 2rem 1rem 4rem; }
+    }
+
+    @media (max-width: 640px) {
+        .spec-row { flex-direction: column; }
+        .spec-key { flex-basis: auto; border-right: none; border-bottom: 1px solid var(--border); padding: 0.75rem 1rem; }
+        .spec-val { padding: 0.75rem 1rem; }
+        pre { padding: 1rem; font-size: 0.8rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+    <div class="logo"><i class="fas fa-cubes"></i> Denizen Utilities</div>
+    <button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false"><i class="fas fa-bars"></i> Menu</button>
+</header>
+<div class="nav-backdrop"></div>
+
+<aside id="sidebar">
     <div class="logo"><i class="fas fa-cubes"></i> Denizen Utilities</div>
 
     <div class="nav-group">
@@ -230,7 +280,6 @@
         <div class="nav-label">Events</div>
         <a class="nav-item" data-tab="tab-event-connection">Player Connect Configure</a>
         <a class="nav-item" data-tab="tab-event-click">Player Custom Click</a>
-        <a class="nav-item" data-tab="tab-event-resourcepack">Connection Resource Pack Status</a>
     </div>
 
     <div class="nav-group">
@@ -238,7 +287,6 @@
         <a class="nav-item" data-tab="tab-biome">BiomeTag</a>
         <a class="nav-item" data-tab="tab-connection">ConnectionTag</a>
         <a class="nav-item" data-tab="tab-player">PlayerTag</a>
-        <a class="nav-item" data-tab="tab-util">UtilTag</a>
     </div>
 
     <div class="nav-group">
@@ -358,6 +406,22 @@
                 <a class="nav-item" data-tab="tab-lb-evt-broadcast">sends broadcast</a>
             </div>
         </div>
+
+        <!-- PacketEvents -->
+        <button class="folder-btn" onclick="toggleFolder('folder-pe', this)">
+            <span style="display:flex;align-items:center;gap:8px"><i class="fas fa-tower-broadcast" style="color:#fbbf24;font-size:0.9rem"></i> PacketEvents</span>
+            <i class="fas fa-chevron-right chevron" id="icon-folder-pe"></i>
+        </button>
+        <div class="folder-content" id="folder-pe">
+            <button class="sub-folder-btn" onclick="toggleSubFolder('sub-pe-ext', this)">
+                Extensions <i class="fas fa-chevron-right chevron" id="icon-sub-pe-ext"></i>
+            </button>
+            <div class="sub-folder-content" id="sub-pe-ext">
+                <a class="nav-item" data-tab="tab-pe-ext-player">PlayerTag</a>
+                <a class="nav-item" data-tab="tab-pe-ext-connection">ConnectionTag</a>
+                <a class="nav-item" data-tab="tab-pe-ext-util">UtilTag</a>
+            </div>
+        </div>
     </div>
 </aside>
 
@@ -368,40 +432,33 @@
         <div id="tab-overview" class="tab-panel active">
             <div class="breadcrumb">General <i class="fas fa-chevron-right"></i> <span>Overview</span></div>
             <h1>Denizen Utilities</h1>
-            <p class="subtitle">Addon for Denizen on Paper 1.21+: native dialogs, connection (configuration phase) control, client version tags and bridges to other plugins.</p>
+            <p class="subtitle">A Denizen add-on for Paper: native dialogs, the connection phase before a player joins, biome attributes and bridges to other plugins.</p>
 
             <h2>Requirements</h2>
             <div class="spec-container">
+                <div class="spec-row">
+                    <div class="spec-key"><span class="name-label">Paper</span><span class="badge b-req">Required</span></div>
+                    <div class="spec-val">1.21+ or 26.x. Dialogs need 1.21.7+.</div>
+                </div>
+                <div class="spec-row">
+                    <div class="spec-key"><span class="name-label">Java</span><span class="badge b-req">Required</span></div>
+                    <div class="spec-val">25 or newer.</div>
+                </div>
                 <div class="spec-row">
                     <div class="spec-key"><span class="name-label">Denizen</span><span class="badge b-req">Required</span></div>
                     <div class="spec-val">Must be installed; denizen-utilities loads after it.</div>
                 </div>
             </div>
 
-            <h2>Plugin Bridges</h2>
-            <p>A bridge is loaded automatically when its plugin is enabled on the server. Without the plugin, the bridge's commands, events and tags are not registered.</p>
-            <div class="spec-container">
-                <div class="spec-row">
-                    <div class="spec-key"><span class="name-label">BetterModel</span><span class="badge b-opt">Optional</span></div>
-                    <div class="spec-val">Commands <code>bmmodel</code>, <code>bmlimb</code>, <code>bmstate</code>, <code>bmpart</code>; animation signal events; <code>BMActiveModelTag</code>, <code>BMModelTag</code>, <code>BMBoneTag</code>.</div>
-                </div>
-                <div class="spec-row">
-                    <div class="spec-key"><span class="name-label">SkinsRestorer</span><span class="badge b-opt">Optional</span></div>
-                    <div class="spec-val">Command <code>skin</code>, event <code>player skin apply</code>, skin tags for <code>PlayerTag</code>.</div>
-                </div>
-                <div class="spec-row">
-                    <div class="spec-key"><span class="name-label">DiscordSRV</span><span class="badge b-opt">Optional</span></div>
-                    <div class="spec-val">Account link/unlink events and <code>PlayerTag.discord_id</code>.</div>
-                </div>
-                <div class="spec-row">
-                    <div class="spec-key"><span class="name-label">LiteBans</span><span class="badge b-opt">Optional</span></div>
-                    <div class="spec-val">Events for bans, unbans, mutes, unmutes, kicks, warnings and LiteBans broadcasts.</div>
-                </div>
-                <div class="spec-row">
-                    <div class="spec-key"><span class="name-label">PacketEvents</span><span class="badge b-opt">Optional</span></div>
-                    <div class="spec-val">Client version tags: <code>&lt;PlayerTag.version&gt;</code>, <code>&lt;ConnectionTag.version&gt;</code>, <code>&lt;util.client_version_by_address[...]&gt;</code>.</div>
-                </div>
-            </div>
+            <h2>Plugin bridges</h2>
+            <p>A bridge loads automatically when its plugin is enabled on the server.</p>
+            <ul class="bridge-list">
+                <li><a href="#tab-bm-cmd-bmmodel"><i class="fas fa-cube" style="color:#38bdf8"></i> BetterModel</a></li>
+                <li><a href="#tab-sr-cmd-skin"><i class="fas fa-user-circle" style="color:#a78bfa"></i> SkinsRestorer</a></li>
+                <li><a href="#tab-dsrv-evt-link"><i class="fab fa-discord" style="color:#5865f2"></i> DiscordSRV</a></li>
+                <li><a href="#tab-lb-evt-ban"><i class="fas fa-gavel" style="color:#f87171"></i> LiteBans</a></li>
+                <li><a href="#tab-pe-ext-player"><i class="fas fa-tower-broadcast" style="color:#fbbf24"></i> PacketEvents</a></li>
+            </ul>
         </div>
 
         <!-- ===== DIALOG: INTRO ===== -->
@@ -787,19 +844,6 @@
             </div>
         </div>
 
-        <div id="tab-event-resourcepack" class="tab-panel">
-            <div class="breadcrumb">Events <i class="fas fa-chevron-right"></i> <span>Connection Resource Pack Status</span></div>
-            <h1>connection resource pack status</h1>
-            <div class="signature"><span class="sig-return">on</span> connection resource pack status:</div>
-            <p class="subtitle">Triggers when a resource pack download finishes (successfully or not) during the configuration phase.</p>
-
-            <h2>Contexts</h2>
-            <div class="spec-container">
-                <div class="spec-row"><div class="spec-key"><span class="name-label">&lt;context.connection&gt;</span><span class="badge b-tag">ConnectionTag</span></div><div class="spec-val">Returns the <code>ConnectionTag</code> of the connecting player.</div></div>
-                <div class="spec-row"><div class="spec-key"><span class="name-label">&lt;context.status&gt;</span><span class="badge b-tag">ElementTag</span></div><div class="spec-val">Returns the result of the resource pack loading: <code>SUCCESS</code> or <code>FAILED</code>.</div></div>
-            </div>
-        </div>
-
         <!-- ===== OBJECTS ===== -->
         <div id="tab-biome" class="tab-panel">
             <div class="breadcrumb">Objects <i class="fas fa-chevron-right"></i> <span>BiomeTag</span></div>
@@ -852,15 +896,6 @@
                     <div class="spec-key"><span class="name-label">&lt;ConnectionTag.name&gt;</span><span class="badge b-tag">ElementTag</span></div>
                     <div class="spec-val">Returns the player profile's name associated with this connection.</div>
                 </div>
-                <div class="spec-row">
-                    <div class="spec-key"><span class="name-label">&lt;ConnectionTag.version&gt;</span><span class="badge b-tag">ElementTag</span></div>
-                    <div class="spec-val">
-                        Returns the client release version name (such as "1.21.1" or "26.2") associated with this connection.<br>
-                        Append <code>.protocol</code> (as in <code>&lt;ConnectionTag.version.protocol&gt;</code>) to return the numeric protocol version ID instead (e.g. <code>767</code>).<br>
-                        Works seamlessly during both the configuration stage (before player spawn) and normal gameplay.<br>
-                        Requires PacketEvents.
-                    </div>
-                </div>
             </div>
 
             <h2>Mechanisms</h2>
@@ -901,15 +936,7 @@
             <div class="spec-container">
                 <div class="spec-row">
                     <div class="spec-key"><span class="name-label">&lt;PlayerTag.connection&gt;</span><span class="badge b-tag">ConnectionTag</span></div>
-                    <div class="spec-val">Returns the active <code>ConnectionTag</code> associated with this online player. Allows accessing network connection mechanisms and tags directly from a PlayerTag. Example: <code>&lt;player.connection.version&gt;</code>.</div>
-                </div>
-                <div class="spec-row">
-                    <div class="spec-key"><span class="name-label">&lt;PlayerTag.version&gt;</span><span class="badge b-tag">ElementTag</span></div>
-                    <div class="spec-val">
-                        Returns the client release version name (such as "1.21.1" or "26.2") of this online player.<br>
-                        Append <code>.protocol</code> (as in <code>&lt;PlayerTag.version.protocol&gt;</code>) to return the numeric protocol version ID instead (e.g. <code>767</code>).<br>
-                        Requires PacketEvents.
-                    </div>
+                    <div class="spec-val">Returns the active <code>ConnectionTag</code> associated with this online player. Allows accessing network connection mechanisms and tags directly from a PlayerTag. Example: <code>&lt;player.connection.name&gt;</code>.</div>
                 </div>
             </div>
 
@@ -923,45 +950,6 @@
                     <div class="spec-key"><span class="name-label">close_dialog</span><span class="badge b-opt">Input: None</span></div>
                     <div class="spec-val">Closes any currently open dialog for the online player.</div>
                 </div>
-            </div>
-        </div>
-
-        <!-- ===== UTILTAG ===== -->
-        <div id="tab-util" class="tab-panel">
-            <div class="breadcrumb">Objects <i class="fas fa-chevron-right"></i> <span>UtilTag</span></div>
-            <h1>UtilTag</h1>
-            <p class="subtitle">Utility tags and extensions provided by Denizen Utilities.</p>
-
-            <h2>Tags</h2>
-            <div class="spec-container">
-                <div class="spec-row">
-                    <div class="spec-key">
-                        <span class="name-label">&lt;util.client_version_by_address[&lt;address&gt;]&gt;</span>
-                        <span class="badge b-tag">ElementTag</span>
-                    </div>
-                    <div class="spec-val">
-                        Returns the raw client release version name (such as <code>"1.21.1"</code> or <code>"26.2"</code>) for the specified IP address.<br>
-                        Append <code>.protocol</code> to return the numeric protocol version ID instead (e.g. <code>767</code>).<br>
-                        Requires PacketEvents.
-                    </div>
-                </div>
-            </div>
-
-            <div class="info-box">
-                <strong>Server List Ping & ViaVersion Bypass:</strong><br>
-                This tag is specifically designed for the <code>on server list ping</code> event.<br><br>
-                When using ViaVersion, incoming handshake packets are rewritten to match the server core's version so the server accepts the ping. Because of this, Paper's <code>&lt;context.client_protocol_version&gt;</code> falsely reports the server core's version when a client connects with a newer version.<br><br>
-                <strong>Example:</strong> On a <code>1.21.11</code> server with a <code>26.2</code> client, Paper reports <code>1.21.11</code>. This tag resolves the genuine connection data directly, returning the true client version (<code>26.2</code> / <code>776</code>).
-            </div>
-
-            <div class="code-block">
-                <div class="code-header"><span class="code-title">Example</span><button class="btn-copy">Copy YAML</button></div>
-                <pre><span class="s-k">server_ping_script:</span>
-  <span class="s-k">type:</span> <span class="s-v">world</span>
-  <span class="s-k">events:</span>
-    <span class="s-k">on</span> <span class="s-v">server list ping:</span>
-      <span class="s-k">-</span> <span class="s-s">narrate "Paper: &lt;context.client_protocol_version&gt;"</span>
-      <span class="s-k">-</span> <span class="s-s">narrate "Actual: &lt;util.client_version_by_address[&lt;context.address&gt;].protocol&gt;"</span></pre>
             </div>
         </div>
 
@@ -1687,66 +1675,162 @@
             </div>
         </div>
 
+
+        <!-- ===== PACKETEVENTS TABS ===== -->
+
+        <div id="tab-pe-ext-player" class="tab-panel">
+            <div class="breadcrumb">Bridges <i class="fas fa-chevron-right"></i> PacketEvents <i class="fas fa-chevron-right"></i> Extensions <i class="fas fa-chevron-right"></i> <span>PlayerTag</span></div>
+            <h1>PlayerTag (Extensions)</h1>
+            <p class="subtitle">Tags added to Player objects by the PacketEvents bridge.</p>
+
+            <div class="spec-container">
+                <div class="spec-row">
+                    <div class="spec-key"><span class="name-label">&lt;PlayerTag.version&gt;</span><span class="badge b-tag">ElementTag</span></div>
+                    <div class="spec-val">
+                        Returns the client release version name (such as "1.21.1" or "26.2") of this online player.<br>
+                        Append <code>.protocol</code> (as in <code>&lt;PlayerTag.version.protocol&gt;</code>) to return the numeric protocol version ID instead (e.g. <code>767</code>).
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-pe-ext-connection" class="tab-panel">
+            <div class="breadcrumb">Bridges <i class="fas fa-chevron-right"></i> PacketEvents <i class="fas fa-chevron-right"></i> Extensions <i class="fas fa-chevron-right"></i> <span>ConnectionTag</span></div>
+            <h1>ConnectionTag (Extensions)</h1>
+            <p class="subtitle">Tags added to Connection objects by the PacketEvents bridge.</p>
+
+            <div class="spec-container">
+                <div class="spec-row">
+                    <div class="spec-key"><span class="name-label">&lt;ConnectionTag.version&gt;</span><span class="badge b-tag">ElementTag</span></div>
+                    <div class="spec-val">
+                        Returns the client release version name (such as "1.21.1" or "26.2") associated with this connection.<br>
+                        Append <code>.protocol</code> (as in <code>&lt;ConnectionTag.version.protocol&gt;</code>) to return the numeric protocol version ID instead (e.g. <code>767</code>).<br>
+                        Works during both the configuration stage (before player spawn) and normal gameplay.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-pe-ext-util" class="tab-panel">
+            <div class="breadcrumb">Bridges <i class="fas fa-chevron-right"></i> PacketEvents <i class="fas fa-chevron-right"></i> Extensions <i class="fas fa-chevron-right"></i> <span>UtilTag</span></div>
+            <h1>UtilTag (Extensions)</h1>
+            <p class="subtitle">Utility tags added by the PacketEvents bridge.</p>
+
+            <div class="spec-container">
+                <div class="spec-row">
+                    <div class="spec-key">
+                        <span class="name-label">&lt;util.client_version_by_address[&lt;address&gt;]&gt;</span>
+                        <span class="badge b-tag">ElementTag</span>
+                    </div>
+                    <div class="spec-val">
+                        Returns the raw client release version name (such as <code>"1.21.1"</code> or <code>"26.2"</code>) for the specified IP address.<br>
+                        Append <code>.protocol</code> to return the numeric protocol version ID instead (e.g. <code>767</code>).
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <strong>Server list ping and ViaVersion</strong><br>
+                This tag is made for the <code>on server list ping</code> event.<br><br>
+                When using ViaVersion, incoming handshake packets are rewritten to match the server core's version so the server accepts the ping. Because of this, Paper's <code>&lt;context.client_protocol_version&gt;</code> reports the server core's version when a client connects with a newer version.<br><br>
+                <strong>Example:</strong> On a <code>1.21.11</code> server with a <code>26.2</code> client, Paper reports <code>1.21.11</code>. This tag reads the connection data directly and returns the real client version (<code>26.2</code> / <code>776</code>).
+            </div>
+
+            <div class="code-block">
+                <div class="code-header"><span class="code-title">Example</span><button class="btn-copy">Copy</button></div>
+                <pre><span class="s-k">server_ping_script:</span>
+  <span class="s-k">type:</span> <span class="s-v">world</span>
+  <span class="s-k">events:</span>
+    <span class="s-k">on</span> <span class="s-v">server list ping:</span>
+      <span class="s-k">-</span> <span class="s-s">narrate "Paper: &lt;context.client_protocol_version&gt;"</span>
+      <span class="s-k">-</span> <span class="s-s">narrate "Actual: &lt;util.client_version_by_address[&lt;context.address&gt;].protocol&gt;"</span></pre>
+            </div>
+        </div>
+
     </div>
 </main>
 
 <script>
-    // Folder Toggles
-    function toggleFolder(id, btn) {
-        const content = document.getElementById(id);
-        const icon = btn.querySelector('.chevron');
-        if (content && icon) {
-            content.classList.toggle('open');
-            icon.classList.toggle('rotated');
+    const panels = document.querySelectorAll('.tab-panel');
+    const navItems = document.querySelectorAll('.nav-item[data-tab]');
+    const menuButton = document.querySelector('.menu-btn');
+
+    function setFolder(content, open) {
+        const button = content.previousElementSibling;
+        content.classList.toggle('open', open);
+        if (button) {
+            button.setAttribute('aria-expanded', String(open));
+            button.querySelector('.chevron')?.classList.toggle('rotated', open);
         }
     }
 
-    // Subfolder Toggles
-    function toggleSubFolder(id, btn) {
+    function toggleFolder(id) {
         const content = document.getElementById(id);
-        const icon = btn.querySelector('.chevron');
-        if (content && icon) {
-            content.classList.toggle('open');
-            icon.classList.toggle('rotated');
+        if (content) setFolder(content, !content.classList.contains('open'));
+    }
+
+    const toggleSubFolder = toggleFolder;
+
+    function revealInNav(item) {
+        for (let el = item.parentElement; el && el.id !== 'sidebar'; el = el.parentElement) {
+            if (el.classList.contains('folder-content') || el.classList.contains('sub-folder-content')) {
+                setFolder(el, true);
+            }
         }
     }
 
-    // Tab Switching Mechanics
-    document.querySelectorAll('.nav-item').forEach(item => {
-        item.addEventListener('click', () => {
-            const tabId = item.getAttribute('data-tab');
-            if (!tabId) return;
+    function setSidebar(open) {
+        document.body.classList.toggle('nav-open', open);
+        menuButton?.setAttribute('aria-expanded', String(open));
+    }
 
-            // Remove active classes
-            document.querySelectorAll('.tab-panel').forEach(panel => {
-                panel.classList.remove('active');
-            });
-            document.querySelectorAll('.nav-item').forEach(nav => {
-                nav.classList.remove('active');
-            });
-
-            // Set active
-            const activePanel = document.getElementById(tabId);
-            if (activePanel) {
-                activePanel.classList.add('active');
-                item.classList.add('active');
+    function openTab(id) {
+        const panel = document.getElementById(id);
+        if (!panel || !panel.classList.contains('tab-panel')) return false;
+        panels.forEach(p => p.classList.toggle('active', p === panel));
+        navItems.forEach(item => {
+            const current = item.dataset.tab === id;
+            item.classList.toggle('active', current);
+            if (current) {
+                item.setAttribute('aria-current', 'page');
+                revealInNav(item);
+            } else {
+                item.removeAttribute('aria-current');
             }
         });
-    });
+        document.title = id === 'tab-overview' ? 'Denizen Utilities' : panel.querySelector('h1').textContent + ' · Denizen Utilities';
+        window.scrollTo(0, 0);
+        setSidebar(false);
+        return true;
+    }
 
-    // Copy to Clipboard Action
-    document.querySelectorAll('.btn-copy').forEach(btn => {
-        btn.addEventListener('click', () => {
-            const pre = btn.closest('.code-block').querySelector('pre');
-            if (pre) {
-                navigator.clipboard.writeText(pre.innerText).then(() => {
-                    const originalText = btn.innerText;
-                    btn.innerText = 'Copied!';
-                    setTimeout(() => {
-                        btn.innerText = originalText;
-                    }, 2000);
-                });
-            }
+    function route() {
+        if (!openTab(location.hash.slice(1))) openTab('tab-overview');
+    }
+
+    navItems.forEach(item => item.setAttribute('href', '#' + item.dataset.tab));
+    document.querySelectorAll('.folder-btn, .sub-folder-btn').forEach(button => {
+        button.type = 'button';
+        button.setAttribute('aria-expanded', 'false');
+    });
+    menuButton?.addEventListener('click', () => setSidebar(!document.body.classList.contains('nav-open')));
+    document.querySelector('.nav-backdrop').addEventListener('click', () => setSidebar(false));
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') setSidebar(false);
+    });
+    window.addEventListener('hashchange', route);
+    route();
+
+    document.querySelectorAll('.btn-copy').forEach(button => {
+        button.addEventListener('click', () => {
+            const pre = button.closest('.code-block').querySelector('pre');
+            navigator.clipboard.writeText(pre.innerText).then(() => {
+                const label = button.textContent;
+                button.textContent = 'Copied';
+                setTimeout(() => { button.textContent = label; }, 2000);
+            });
         });
     });
 </script>
+</body>
+</html>
