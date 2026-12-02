@@ -843,8 +843,8 @@ public class DialogScriptContainer extends ScriptContainer {
         if (!config.contains(path)) {
             return null;
         }
-        List<Object> lines = config.getList(path);
-        String raw = lines == null ? config.getString(path) : String.join("\n", lines.stream().map(String::valueOf).toList());
+        List<String> lines = config.getStringList(path);
+        String raw = lines == null ? config.getString(path) : String.join("\n", lines.stream().map(ScriptBuilder::stripLinePrefix).toList());
         return Compatibility.get().parse(TagManager.tag(raw, context));
     }
 
