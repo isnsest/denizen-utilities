@@ -1,5 +1,8 @@
 package com.isnsest.denizenutilities.extensions.objects;
 
+import com.denizenscript.denizen.utilities.flags.PlayerFlagHandler;
+import com.denizenscript.denizencore.flags.AbstractFlagTracker;
+import com.denizenscript.denizencore.flags.FlaggableObject;
 import com.denizenscript.denizencore.objects.Adjustable;
 import com.denizenscript.denizencore.objects.Fetchable;
 import com.denizenscript.denizencore.objects.Mechanism;
@@ -24,8 +27,25 @@ import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 
+// <--[ObjectType]
+// @name ConnectionTag
+// @prefix connection
+// @base ElementTag
+// @implements FlaggableObject
+// @ExampleTagBase player.connection
+// @format
+// The identity format for a ConnectionTag is the UUID of the player.
+//
+// @plugin denizen-utilities
+// @description
+// A ConnectionTag represents a player's connection, both during the configuration phase and in game.
+//
+// This object type is flaggable.
+// Its flags are the player's own flags, shared with PlayerTag.
+//
+// -->
 @SuppressWarnings("UnstableApiUsage")
-public class ConnectionTag implements ObjectTag, Adjustable {
+public class ConnectionTag implements FlaggableObject, Adjustable {
 
     private final PlayerCommonConnection connection;
     private UUID uuid;
@@ -77,6 +97,15 @@ public class ConnectionTag implements ObjectTag, Adjustable {
     }
 
     @Override
+    public AbstractFlagTracker getFlagTracker() {
+        return PlayerFlagHandler.getTrackerFor(uuid);
+    }
+
+    @Override
+    public void reapplyTracker(AbstractFlagTracker tracker) {
+    }
+
+    @Override
     public String identify() {
         return "connection@" + uuid;
     }
@@ -112,6 +141,7 @@ public class ConnectionTag implements ObjectTag, Adjustable {
     public static ObjectTagProcessor<ConnectionTag> tagProcessor = new ObjectTagProcessor<>();
 
     public static void register() {
+        AbstractFlagTracker.registerFlagHandlers(tagProcessor);
 
         // <--[tag]
         // @attribute <ConnectionTag.is_connected>
