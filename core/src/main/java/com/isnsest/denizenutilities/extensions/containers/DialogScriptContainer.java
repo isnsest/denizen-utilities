@@ -843,8 +843,9 @@ public class DialogScriptContainer extends ScriptContainer {
         if (!config.contains(path)) {
             return null;
         }
-        String text = TagManager.tag(config.getString(path), context);
-        return Compatibility.get().parse(text);
+        List<Object> lines = config.getList(path);
+        String raw = lines == null ? config.getString(path) : String.join("\n", lines.stream().map(String::valueOf).toList());
+        return Compatibility.get().parse(TagManager.tag(raw, context));
     }
 
     private Float getFloat(YamlConfiguration config, String path, TagContext context) {
