@@ -9,7 +9,6 @@ import com.isnsest.denizenutilities.extensions.containers.DialogScriptContainer;
 import com.isnsest.denizenutilities.extensions.containers.DialogScriptHelper;
 import com.isnsest.denizenutilities.extensions.events.PlayerConnectionConfigureEvent;
 import com.isnsest.denizenutilities.extensions.events.PlayerCustomClickScriptEvent;
-import com.isnsest.denizenutilities.extensions.events.ResourcePackStatusConfigureEvent;
 import com.isnsest.denizenutilities.extensions.objects.ConnectionTag;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -41,7 +40,6 @@ public class DenizenUtilities extends JavaPlugin {
         // Events
         ScriptEvent.registerScriptEvent(PlayerConnectionConfigureEvent.class);
         ScriptEvent.registerScriptEvent(PlayerCustomClickScriptEvent.class);
-        ScriptEvent.registerScriptEvent(ResourcePackStatusConfigureEvent.class);
         //
 
         // Objects
