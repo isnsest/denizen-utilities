@@ -138,9 +138,9 @@
     .spec-container { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 2rem; overflow: hidden; }
     .spec-row { display: flex; border-bottom: 1px solid var(--border); }
     .spec-row:last-child { border-bottom: none; }
-    .spec-key { flex: 0 0 250px; padding: 1rem 1.25rem; background: var(--bg-key); border-right: 1px solid var(--border); min-width: 0; }
+    .spec-key { flex: 0 0 300px; padding: 1rem 1.25rem; background: var(--bg-key); border-right: 1px solid var(--border); min-width: 0; }
     .spec-val { flex: 1; padding: 1rem 1.25rem; color: var(--text-secondary); font-size: 0.92rem; min-width: 0; }
-    .name-label { font-family: var(--font-code); font-weight: 700; font-size: 0.82rem; color: var(--text-primary); display: block; margin-bottom: 0.35rem; overflow-wrap: anywhere; }
+    .name-label { font-family: var(--font-code); font-weight: 700; font-size: 0.82rem; color: var(--text-primary); display: block; margin-bottom: 0.35rem; overflow-wrap: break-word; }
 
     .badge { display: inline-flex; padding: 1px 7px; border-radius: 5px; font-size: 0.7rem; font-family: var(--font-code); font-weight: 500; }
     .b-req { background: var(--c-req-bg); color: var(--c-req-text); }
@@ -156,6 +156,7 @@
     .code-title { font-family: var(--font-ui); font-size: 0.8rem; font-weight: 600; color: var(--text-muted); }
     pre { padding: 1.25rem; overflow-x: auto; font-family: var(--font-code); font-size: 0.84rem; color: #cfd6e2; line-height: 1.65; }
     .s-k { color: #f0a6ca; } .s-v { color: #8cc8ff; } .s-s { color: #a8e6c8; } .s-c { color: #6b7486; font-style: italic; }
+    .s-p { color: #6b7486; } .s-cmd { color: #c3a6ff; } .s-denizen-tag, .s-denizen-tag span { color: #fab387; } .s-denizen-tag .tk-punct { opacity: 0.65; } .s-mm { opacity: 0.6; }
 
     .btn-copy { background: transparent; border: 1px solid var(--border); color: var(--text-secondary); padding: 3px 10px; border-radius: 6px; font-family: var(--font-ui); font-size: 0.75rem; cursor: pointer; }
     .btn-copy:hover { color: var(--text-primary); border-color: var(--border-bright); }
@@ -198,6 +199,77 @@
 
     .nav-backdrop { display: none; }
 
+    .search-trigger {
+        display: flex; align-items: center; gap: 0.6rem; width: 100%;
+        padding: 0.5rem 0.75rem; margin-bottom: 1.25rem;
+        border: 1px solid var(--border); border-radius: 8px; background: var(--bg-card);
+        color: var(--text-muted); font: inherit; font-size: 0.875rem; text-align: left; cursor: pointer;
+    }
+    .search-trigger:hover { border-color: var(--border-bright); color: var(--text-secondary); }
+    .search-trigger kbd, .search-field kbd {
+        margin-left: auto; font-family: var(--font-code); font-size: 0.7rem; line-height: 1.5;
+        padding: 0 6px; border: 1px solid var(--border-bright); border-radius: 5px; color: var(--text-muted);
+    }
+    .hero-search { max-width: 580px; padding: 0.85rem 1rem; font-size: 1rem; border-radius: 12px; margin: -0.75rem 0 2.75rem; }
+    .hero-search i { color: var(--accent); }
+
+    dialog.search {
+        margin: 12vh auto auto; width: min(660px, calc(100vw - 2rem)); max-height: 72vh;
+        padding: 0; border: 1px solid var(--border-bright); border-radius: 14px;
+        background: var(--bg-sidebar); color: var(--text-primary); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+    }
+    dialog.search[open] { display: flex; flex-direction: column; }
+    dialog.search::backdrop { background: rgba(6, 8, 12, 0.65); }
+    .search-field { display: flex; align-items: center; gap: 0.75rem; padding: 0.9rem 1rem; border-bottom: 1px solid var(--border); }
+    .search-field i { color: var(--text-muted); }
+    .search-field input {
+        flex: 1; min-width: 0; background: none; border: none; outline: none;
+        color: var(--text-primary); font: inherit; font-size: 1rem;
+    }
+    .search-field input::placeholder { color: var(--text-muted); }
+    .search-results { list-style: none; overflow-y: auto; padding: 0.4rem; }
+    .search-results li {
+        display: grid; grid-template-columns: 1fr auto; gap: 0 1rem; align-items: baseline;
+        padding: 0.55rem 0.75rem; border-radius: 8px; cursor: pointer;
+    }
+    .search-results li[aria-selected="true"] { background: var(--accent-glow); }
+    .result-name { font-family: var(--font-code); font-size: 0.85rem; font-weight: 500; overflow-wrap: anywhere; }
+    .result-kind { font-size: 0.75rem; color: var(--text-muted); white-space: nowrap; }
+    .result-where { grid-column: 1 / -1; font-size: 0.8rem; color: var(--text-muted); }
+    .search-empty { padding: 1.25rem 1rem; margin: 0; font-size: 0.9rem; }
+
+    .tk-punct { color: var(--text-muted); }
+    .tk-object { color: #8cc8ff; }
+    .tk-param { color: #f0a6ca; }
+    .tk-seg { white-space: nowrap; }
+
+    .name-label[role="button"] { cursor: copy; width: fit-content; max-width: 100%; }
+    .name-label[role="button"]:hover { text-decoration: underline dotted var(--text-muted); text-underline-offset: 4px; }
+    .name-label.is-copied::after { content: "Copied"; margin-left: 0.5rem; font-family: var(--font-ui); font-size: 0.72rem; font-weight: 500; color: var(--c-mech-text); }
+
+    .spec-key { position: relative; padding-right: 2rem; }
+    .row-link {
+        position: absolute; top: 0.95rem; right: 0.75rem; opacity: 0;
+        color: var(--text-muted); text-decoration: none; font-family: var(--font-code); font-size: 0.8rem;
+    }
+    .spec-row:hover .row-link, .row-link:focus-visible { opacity: 1; }
+    .row-link:hover { color: var(--accent); }
+    .spec-row.is-target { box-shadow: inset 2px 0 0 var(--accent); }
+    .spec-row.is-target .spec-val { animation: target 1.8s ease-out; }
+    @keyframes target { from { background: rgba(130, 168, 255, 0.16); } to { background: transparent; } }
+
+    .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+    .pager a {
+        display: block; padding: 0.85rem 1.1rem; border: 1px solid var(--border); border-radius: var(--radius);
+        text-decoration: none; min-width: 0;
+    }
+    .pager a:hover { border-color: var(--border-bright); background: var(--bg-card); }
+    .pager span { display: block; font-size: 0.78rem; color: var(--text-muted); }
+    .pager strong { display: block; font-size: 0.95rem; font-weight: 600; color: var(--text-primary); overflow-wrap: anywhere; }
+    .pager .next { grid-column: 2; text-align: right; }
+
+    .topbar-actions { display: flex; gap: 0.5rem; }
+
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
@@ -211,7 +283,7 @@
             border-bottom: 1px solid var(--border);
         }
         .topbar .logo { margin: 0; }
-        .menu-btn {
+        .menu-btn, .topbar .search-btn {
             display: inline-flex; align-items: center; gap: 8px; padding: 0.45rem 0.8rem;
             border: 1px solid var(--border); border-radius: 8px; background: var(--bg-card);
             color: var(--text-primary); font-family: inherit; font-size: 0.9rem; font-weight: 600; cursor: pointer;
@@ -226,9 +298,13 @@
 
     @media (max-width: 640px) {
         .spec-row { flex-direction: column; }
-        .spec-key { flex-basis: auto; border-right: none; border-bottom: 1px solid var(--border); padding: 0.75rem 1rem; }
+        .spec-key { flex-basis: auto; border-right: none; border-bottom: 1px solid var(--border); padding: 0.75rem 1rem; padding-right: 2.25rem; }
         .spec-val { padding: 0.75rem 1rem; }
         pre { padding: 1rem; font-size: 0.8rem; }
+        .pager { grid-template-columns: 1fr; }
+        .pager .next { grid-column: 1; }
+        .row-link { opacity: 1; }
+        dialog.search { margin-top: 1rem; max-height: calc(100vh - 2rem); }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -240,12 +316,16 @@
 
 <header class="topbar">
     <div class="logo"><i class="fas fa-cubes"></i> Denizen Utilities</div>
-    <button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false"><i class="fas fa-bars"></i> Menu</button>
+    <div class="topbar-actions">
+        <button class="search-btn" type="button" data-search aria-label="Search"><i class="fas fa-magnifying-glass"></i></button>
+        <button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false"><i class="fas fa-bars"></i> Menu</button>
+    </div>
 </header>
 <div class="nav-backdrop"></div>
 
 <aside id="sidebar">
     <div class="logo"><i class="fas fa-cubes"></i> Denizen Utilities</div>
+    <button class="search-trigger" type="button" data-search><i class="fas fa-magnifying-glass"></i> Search<kbd data-shortcut>Ctrl K</kbd></button>
 
     <div class="nav-group">
         <div class="nav-label">General</div>
@@ -407,7 +487,6 @@
             </div>
         </div>
 
-        <!-- PacketEvents -->
         <button class="folder-btn" onclick="toggleFolder('folder-pe', this)">
             <span style="display:flex;align-items:center;gap:8px"><i class="fas fa-tower-broadcast" style="color:#fbbf24;font-size:0.9rem"></i> PacketEvents</span>
             <i class="fas fa-chevron-right chevron" id="icon-folder-pe"></i>
@@ -433,6 +512,44 @@
             <div class="breadcrumb">General <i class="fas fa-chevron-right"></i> <span>Overview</span></div>
             <h1>Denizen Utilities</h1>
             <p class="subtitle">A Denizen add-on for Paper: native dialogs, the connection phase before a player joins, biome attributes and bridges to other plugins.</p>
+
+            <button class="search-trigger hero-search" type="button" data-search><i class="fas fa-magnifying-glass"></i> Search tags, mechanisms, events and commands<kbd data-shortcut>Ctrl K</kbd></button>
+
+            <h2>Show the rules before a player joins</h2>
+            <p>The player stays in the connection phase until they press a button. Nothing loads before they agree.</p>
+            <div class="code-block">
+                <div class="code-header"><span class="code-title">rules.dsc</span><button class="btn-copy">Copy</button></div>
+                <pre><span class="s-k">rules_world</span><span class="s-p">:</span>
+    <span class="s-k">type</span><span class="s-p">:</span> <span class="s-v">world</span>
+    <span class="s-k">events</span><span class="s-p">:</span>
+        <span class="s-k">on player connection configure</span><span class="s-p">:</span>
+        <span class="s-p">-</span> <span class="s-cmd">if</span> &lt;context.connection.has_flag[rules_accepted]&gt;<span class="s-p">:</span>
+            <span class="s-p">-</span> <span class="s-cmd">stop</span>
+        <span class="s-p">-</span> <span class="s-cmd">adjust</span> &lt;context.connection&gt; <span class="s-s">show_dialog:rules_dialog</span>
+        <span class="s-p">-</span> <span class="s-cmd">determine</span> <span class="s-s">WAIT:5m</span>
+
+<span class="s-k">rules_dialog</span><span class="s-p">:</span>
+    <span class="s-k">type</span><span class="s-p">:</span> <span class="s-v">dialog</span>
+    <span class="s-k">base</span><span class="s-p">:</span>
+        <span class="s-k">type</span><span class="s-p">:</span> <span class="s-v">confirm</span>
+        <span class="s-k">title</span><span class="s-p">:</span> <span class="s-s">&lt;gold&gt;Server rules</span>
+    <span class="s-k">bodies</span><span class="s-p">:</span>
+        <span class="s-k">rules</span><span class="s-p">:</span>
+            <span class="s-k">type</span><span class="s-p">:</span> <span class="s-v">message</span>
+            <span class="s-k">message</span><span class="s-p">:</span>
+            <span class="s-p">-</span> <span class="s-s">&lt;gray&gt;1. No griefing or stealing.</span>
+            <span class="s-p">-</span> <span class="s-s">&lt;gray&gt;2. Be kind in chat.</span>
+            <span class="s-p">-</span> <span class="s-s">&lt;gray&gt;3. No cheats or hacked clients.</span>
+    <span class="s-k">yes</span><span class="s-p">:</span>
+        <span class="s-k">label</span><span class="s-p">:</span> <span class="s-s">&lt;green&gt;I agree</span>
+        <span class="s-k">script</span><span class="s-p">:</span>
+        <span class="s-p">-</span> <span class="s-cmd">flag</span> &lt;context.connection&gt; <span class="s-s">rules_accepted</span>
+        <span class="s-p">-</span> <span class="s-cmd">adjust</span> &lt;context.connection&gt; <span class="s-s">connect</span>
+    <span class="s-k">no</span><span class="s-p">:</span>
+        <span class="s-k">label</span><span class="s-p">:</span> <span class="s-s">&lt;red&gt;Leave</span>
+        <span class="s-k">script</span><span class="s-p">:</span>
+        <span class="s-p">-</span> <span class="s-cmd">adjust</span> &lt;context.connection&gt; <span class="s-s">"disconnect:</span><span class="s-s">&lt;red&gt;You need to accept the rules."</span></pre>
+            </div>
 
             <h2>Requirements</h2>
             <div class="spec-container">
@@ -703,7 +820,7 @@
 
             <h2>Body Types</h2>
             <div class="spec-container">
-                <div class="spec-row"><div class="spec-key"><span class="name-label">type: message</span></div><div class="spec-val">• <code>message</code>: The text.<br>• <code>width</code>: Fixed width.</div></div>
+                <div class="spec-row"><div class="spec-key"><span class="name-label">type: message</span></div><div class="spec-val">• <code>message</code>: The text. Write it as a list to put each item on its own line.<br>• <code>width</code>: Fixed width.</div></div>
                 <div class="spec-row"><div class="spec-key"><span class="name-label">type: item</span></div><div class="spec-val">• <code>item</code>: ItemTag.<br>• <code>width / height</code>: Visual size.<br>• <code>show tooltip / decorations</code>: Booleans.<br>• <code>description</code>: Nested message-type body.</div></div>
             </div>
         </div>
@@ -881,6 +998,10 @@
             <div class="breadcrumb">Objects <i class="fas fa-chevron-right"></i> <span>ConnectionTag</span></div>
             <h1>ConnectionTag</h1>
             <p class="subtitle">Methods and properties for interacting with client connections.</p>
+
+            <h2>Flags</h2>
+            <p>A connection is flaggable, and its flags are the player's own flags. <code>flag &lt;context.connection&gt; rules_accepted</code> during the connection phase is the same as <code>flag &lt;player&gt; rules_accepted</code> in game, so <code>&lt;player.has_flag[rules_accepted]&gt;</code> sees it later.</p>
+            <p>All standard flag tags work: <code>&lt;ConnectionTag.flag[...]&gt;</code>, <code>&lt;ConnectionTag.has_flag[...]&gt;</code>, <code>&lt;ConnectionTag.flag_expiration[...]&gt;</code>, <code>&lt;ConnectionTag.flag_map&gt;</code>, and the <code>clean_flags</code> mechanism.</p>
 
             <h2>Tags</h2>
             <div class="spec-container">
@@ -1676,8 +1797,6 @@
         </div>
 
 
-        <!-- ===== PACKETEVENTS TABS ===== -->
-
         <div id="tab-pe-ext-player" class="tab-panel">
             <div class="breadcrumb">Bridges <i class="fas fa-chevron-right"></i> PacketEvents <i class="fas fa-chevron-right"></i> Extensions <i class="fas fa-chevron-right"></i> <span>PlayerTag</span></div>
             <h1>PlayerTag (Extensions)</h1>
@@ -1750,10 +1869,25 @@
     </div>
 </main>
 
+<dialog class="search" aria-label="Search the documentation">
+    <div class="search-field">
+        <i class="fas fa-magnifying-glass"></i>
+        <input type="search" placeholder="Search tags, mechanisms, events and commands" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-label="Search">
+        <kbd>Esc</kbd>
+    </div>
+    <ul class="search-results" id="search-results" role="listbox"></ul>
+    <p class="search-empty" hidden>Nothing matches. Try a tag like <code>version</code> or an event like <code>custom click</code>.</p>
+</dialog>
+
 <script>
-    const panels = document.querySelectorAll('.tab-panel');
-    const navItems = document.querySelectorAll('.nav-item[data-tab]');
+    const panels = [...document.querySelectorAll('.tab-panel')];
+    const navItems = [...document.querySelectorAll('.nav-item[data-tab]')];
     const menuButton = document.querySelector('.menu-btn');
+    const searchDialog = document.querySelector('dialog.search');
+    const searchInput = searchDialog.querySelector('input');
+    const searchList = searchDialog.querySelector('.search-results');
+    const searchEmpty = searchDialog.querySelector('.search-empty');
+    const isMac = /Mac|iPhone|iPad/.test(navigator.userAgent);
 
     function setFolder(content, open) {
         const button = content.previousElementSibling;
@@ -1784,6 +1918,207 @@
         menuButton?.setAttribute('aria-expanded', String(open));
     }
 
+    function crumbsOf(panel) {
+        const crumb = panel.querySelector('.breadcrumb');
+        return crumb ? [...crumb.childNodes].map(node => node.textContent.trim()).filter(Boolean) : [];
+    }
+
+    function slug(text) {
+        return text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    }
+
+    function paintTag(label, text) {
+        const match = /^<([A-Za-z_]+)(.*)>$/s.exec(text);
+        if (!match) return;
+        label.textContent = '';
+        const add = (cls, part) => {
+            if (!part) return;
+            const pieces = cls === 'tk-param' || cls === 'tk-punct' ? [part] : part.split(/(?<=\.)/);
+            pieces.forEach((piece, i) => {
+                if (i) label.append(document.createElement('wbr'));
+                const span = document.createElement('span');
+                span.className = cls ? cls + ' tk-seg' : 'tk-seg';
+                span.textContent = piece;
+                label.append(span);
+            });
+        };
+        add('tk-punct', '<');
+        add('tk-object', match[1]);
+        let depth = 0;
+        let buffer = '';
+        for (const char of match[2]) {
+            if (char === '[' && depth++ === 0) {
+                add('', buffer);
+                label.append(document.createElement('wbr'));
+                buffer = '';
+            }
+            buffer += char;
+            if (char === ']' && --depth === 0) {
+                add('tk-param', buffer);
+                buffer = '';
+            }
+        }
+        add(depth ? 'tk-param' : '', buffer);
+        add('tk-punct', '>');
+    }
+
+    function copyText(text, onDone) {
+        navigator.clipboard?.writeText(text).then(onDone);
+    }
+
+    const searchIndex = [];
+    const usedIds = new Set();
+
+    panels.forEach(panel => {
+        const title = panel.querySelector('h1')?.textContent.trim() ?? '';
+        const crumbs = crumbsOf(panel);
+        const pageKind = crumbs[0] === 'Bridges' ? crumbs[1] : crumbs[0];
+        searchIndex.push({ name: title, kind: pageKind, where: crumbs.slice(0, -1).join(' / '), hash: panel.id });
+
+        let section = '';
+        panel.querySelectorAll('h2, h3, .spec-row').forEach(el => {
+            if (!el.classList.contains('spec-row')) {
+                section = el.textContent.trim();
+                return;
+            }
+            const label = el.querySelector('.name-label');
+            if (!label) return;
+            const name = label.textContent.trim();
+            let id = panel.id + '--' + slug(name);
+            for (let n = 2; usedIds.has(id); n++) id = panel.id + '--' + slug(name) + '-' + n;
+            usedIds.add(id);
+            el.id = id;
+
+            const link = document.createElement('a');
+            link.className = 'row-link';
+            link.href = '#' + id;
+            link.textContent = '#';
+            link.setAttribute('aria-label', 'Link to ' + name);
+            el.querySelector('.spec-key').append(link);
+
+            if (name.startsWith('<')) {
+                paintTag(label, name);
+                label.setAttribute('role', 'button');
+                label.tabIndex = 0;
+                label.title = 'Copy';
+                const copy = () => copyText(name, () => {
+                    label.classList.add('is-copied');
+                    setTimeout(() => label.classList.remove('is-copied'), 1200);
+                });
+                label.addEventListener('click', copy);
+                label.addEventListener('keydown', event => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        copy();
+                    }
+                });
+            }
+
+            searchIndex.push({ name, kind: section || pageKind, where: [title, ...crumbs.slice(0, -1)].join(' / '), hash: id });
+        });
+
+        const order = navItems.findIndex(item => item.dataset.tab === panel.id);
+        if (order < 0) return;
+        const pager = document.createElement('nav');
+        pager.className = 'pager';
+        pager.setAttribute('aria-label', 'Pages');
+        [[navItems[order - 1], 'Previous', 'prev'], [navItems[order + 1], 'Next', 'next']].forEach(([item, word, cls]) => {
+            if (!item) return;
+            const target = document.getElementById(item.dataset.tab);
+            const link = document.createElement('a');
+            link.className = cls;
+            link.href = '#' + item.dataset.tab;
+            link.innerHTML = '<span></span><strong></strong>';
+            link.querySelector('span').textContent = word;
+            link.querySelector('strong').textContent = target.querySelector('h1').textContent.trim();
+            pager.append(link);
+        });
+        panel.append(pager);
+    });
+
+    searchIndex.forEach(entry => {
+        const lower = entry.name.toLowerCase();
+        entry.keys = [lower, lower.replace(/[<>]/g, '').replace(/^([a-z_]+)tag\./, '$1.')];
+        entry.whereLower = entry.where.toLowerCase();
+    });
+
+    function rank(query) {
+        const results = [];
+        for (const entry of searchIndex) {
+            let score = -1;
+            if (entry.keys.some(key => key === query)) score = 0;
+            else if (entry.keys.some(key => key.startsWith(query) || key.startsWith('<' + query))) score = 1;
+            else if (entry.keys.some(key => key.includes(query))) score = 2;
+            else if (entry.whereLower.includes(query)) score = 3;
+            if (score >= 0) results.push([score, entry]);
+        }
+        results.sort((a, b) => a[0] - b[0] || a[1].name.length - b[1].name.length);
+        return results.slice(0, 40).map(result => result[1]);
+    }
+
+    let results = [];
+    let selected = 0;
+
+    function renderResults() {
+        const query = searchInput.value.trim().toLowerCase();
+        results = query ? rank(query) : searchIndex.filter(entry => !entry.hash.includes('--')).slice(1, 9);
+        selected = 0;
+        searchList.replaceChildren(...results.map((entry, i) => {
+            const li = document.createElement('li');
+            li.id = 'result-' + i;
+            li.setAttribute('role', 'option');
+            li.innerHTML = '<span class="result-name"></span><span class="result-kind"></span><span class="result-where"></span>';
+            const nameEl = li.querySelector('.result-name');
+            nameEl.textContent = entry.name;
+            if (entry.name.startsWith('<')) paintTag(nameEl, entry.name);
+            li.querySelector('.result-kind').textContent = entry.kind ?? '';
+            li.querySelector('.result-where').textContent = entry.where;
+            li.addEventListener('mousemove', () => select(i));
+            li.addEventListener('click', () => go(entry));
+            return li;
+        }));
+        searchEmpty.hidden = results.length > 0;
+        select(0);
+    }
+
+    function select(i) {
+        selected = i;
+        [...searchList.children].forEach((li, n) => li.setAttribute('aria-selected', String(n === i)));
+        const current = searchList.children[i];
+        searchInput.setAttribute('aria-activedescendant', current ? current.id : '');
+        current?.scrollIntoView({ block: 'nearest' });
+    }
+
+    function go(entry) {
+        searchDialog.close();
+        if (location.hash === '#' + entry.hash) route();
+        else location.hash = entry.hash;
+    }
+
+    function openSearch() {
+        setSidebar(false);
+        searchInput.value = '';
+        renderResults();
+        searchDialog.showModal();
+        searchInput.focus();
+    }
+
+    searchInput.addEventListener('input', renderResults);
+    searchInput.addEventListener('keydown', event => {
+        if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+            event.preventDefault();
+            if (results.length) select((selected + (event.key === 'ArrowDown' ? 1 : results.length - 1)) % results.length);
+        } else if (event.key === 'Enter' && results[selected]) {
+            event.preventDefault();
+            go(results[selected]);
+        }
+    });
+    searchDialog.addEventListener('click', event => {
+        if (event.target === searchDialog) searchDialog.close();
+    });
+    document.querySelectorAll('[data-search]').forEach(button => button.addEventListener('click', openSearch));
+    document.querySelectorAll('[data-shortcut]').forEach(kbd => { kbd.textContent = isMac ? '⌘ K' : 'Ctrl K'; });
+
     function openTab(id) {
         const panel = document.getElementById(id);
         if (!panel || !panel.classList.contains('tab-panel')) return false;
@@ -1798,14 +2133,27 @@
                 item.removeAttribute('aria-current');
             }
         });
-        document.title = id === 'tab-overview' ? 'Denizen Utilities' : panel.querySelector('h1').textContent + ' · Denizen Utilities';
-        window.scrollTo(0, 0);
+        document.title = id === 'tab-overview' ? 'Denizen Utilities' : panel.querySelector('h1').textContent.trim() + ' | Denizen Utilities';
         setSidebar(false);
         return true;
     }
 
     function route() {
-        if (!openTab(location.hash.slice(1))) openTab('tab-overview');
+        const hash = decodeURIComponent(location.hash.slice(1));
+        const tabId = hash.split('--')[0];
+        document.querySelectorAll('.spec-row.is-target').forEach(row => row.classList.remove('is-target'));
+        if (!openTab(tabId)) {
+            openTab('tab-overview');
+            window.scrollTo(0, 0);
+            return;
+        }
+        const row = hash.includes('--') ? document.getElementById(hash) : null;
+        if (row) {
+            row.classList.add('is-target');
+            row.scrollIntoView({ block: 'center' });
+        } else {
+            window.scrollTo(0, 0);
+        }
     }
 
     navItems.forEach(item => item.setAttribute('href', '#' + item.dataset.tab));
@@ -1816,16 +2164,122 @@
     menuButton?.addEventListener('click', () => setSidebar(!document.body.classList.contains('nav-open')));
     document.querySelector('.nav-backdrop').addEventListener('click', () => setSidebar(false));
     document.addEventListener('keydown', event => {
-        if (event.key === 'Escape') setSidebar(false);
+        const typing = /INPUT|TEXTAREA/.test(document.activeElement?.tagName ?? '');
+        if ((event.key === 'k' || event.key === 'K') && (event.ctrlKey || event.metaKey)) {
+            event.preventDefault();
+            searchDialog.open ? searchDialog.close() : openSearch();
+        } else if (event.key === '/' && !typing && !searchDialog.open) {
+            event.preventDefault();
+            openSearch();
+        } else if (event.key === 'Escape') {
+            setSidebar(false);
+        }
     });
     window.addEventListener('hashchange', route);
     route();
 
+    const minecraftColors = {
+        black: '#555555', dark_blue: '#4d5dff', dark_green: '#00aa00', dark_aqua: '#00aaaa',
+        dark_red: '#d03a3a', dark_purple: '#aa00aa', gold: '#ffaa00', gray: '#aaaaaa',
+        dark_gray: '#777777', blue: '#5555ff', green: '#55ff55', aqua: '#55ffff',
+        red: '#ff5555', light_purple: '#ff55ff', yellow: '#ffff55', white: '#ffffff'
+    };
+
+    function paintMiniMessage(pre) {
+        const walker = document.createTreeWalker(pre, NodeFilter.SHOW_TEXT);
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(node => {
+            const pattern = /<([a-z_]+)>([^<]*)/g;
+            const text = node.textContent;
+            let last = 0;
+            let painted = false;
+            const fragment = document.createDocumentFragment();
+            for (const match of text.matchAll(pattern)) {
+                const color = minecraftColors[match[1]];
+                if (!color) continue;
+                fragment.append(text.slice(last, match.index));
+                const tag = document.createElement('span');
+                tag.className = 's-mm';
+                tag.style.color = color;
+                tag.textContent = '<' + match[1] + '>';
+                const words = document.createElement('span');
+                words.style.color = color;
+                words.textContent = match[2];
+                fragment.append(tag, words);
+                last = match.index + match[0].length;
+                painted = true;
+            }
+            if (!painted) return;
+            fragment.append(text.slice(last));
+            node.replaceWith(fragment);
+        });
+    }
+
+    function findTags(text) {
+        const found = [];
+        for (let i = 0; i < text.length; i++) {
+            if (text[i] !== '<' || !/[A-Za-z_]/.test(text[i + 1] ?? '')) continue;
+            let depth = 0;
+            let end = -1;
+            for (let j = i; j < text.length && text[j] !== '\n'; j++) {
+                if (text[j] === '<') depth++;
+                else if (text[j] === '>' && --depth === 0) {
+                    end = j + 1;
+                    break;
+                }
+            }
+            if (end < 0) continue;
+            if (/^<[A-Za-z_]+[.\[]/.test(text.slice(i, end))) {
+                found.push([i, end]);
+                i = end - 1;
+            }
+        }
+        return found;
+    }
+
+    function paintDenizenTags(pre) {
+        const walker = document.createTreeWalker(pre, NodeFilter.SHOW_TEXT);
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(node => {
+            const text = node.textContent;
+            const tags = findTags(text);
+            if (!tags.length) return;
+            const fragment = document.createDocumentFragment();
+            let last = 0;
+            tags.forEach(([start, end]) => {
+                fragment.append(text.slice(last, start));
+                const span = document.createElement('span');
+                span.className = 's-denizen-tag';
+                paintTag(span, text.slice(start, end));
+                fragment.append(span);
+                last = end;
+            });
+            fragment.append(text.slice(last));
+            node.replaceWith(fragment);
+        });
+    }
+
+    document.querySelectorAll('pre').forEach(pre => {
+        paintDenizenTags(pre);
+        paintMiniMessage(pre);
+    });
+
+    document.querySelectorAll('.code-block').forEach(block => {
+        const header = block.querySelector('.code-header');
+        if (header && !header.querySelector('.btn-copy')) {
+            const button = document.createElement('button');
+            button.className = 'btn-copy';
+            button.type = 'button';
+            button.textContent = 'Copy';
+            header.append(button);
+        }
+    });
     document.querySelectorAll('.btn-copy').forEach(button => {
         button.addEventListener('click', () => {
-            const pre = button.closest('.code-block').querySelector('pre');
-            navigator.clipboard.writeText(pre.innerText).then(() => {
-                const label = button.textContent;
+            const label = button.textContent;
+            copyText(button.closest('.code-block').querySelector('pre').innerText, () => {
                 button.textContent = 'Copied';
                 setTimeout(() => { button.textContent = label; }, 2000);
             });
