@@ -531,24 +531,27 @@
 <span class="s-k">rules_dialog</span><span class="s-p">:</span>
     <span class="s-k">type</span><span class="s-p">:</span> <span class="s-v">dialog</span>
     <span class="s-k">base</span><span class="s-p">:</span>
-        <span class="s-k">type</span><span class="s-p">:</span> <span class="s-v">confirm</span>
+        <span class="s-k">type</span><span class="s-p">:</span> <span class="s-v">multi</span>
         <span class="s-k">title</span><span class="s-p">:</span> <span class="s-s">&lt;gold&gt;Server rules</span>
+        <span class="s-k">columns</span><span class="s-p">:</span> <span class="s-v">2</span>
+        <span class="s-k">can close with escape</span><span class="s-p">:</span> <span class="s-v">false</span>
     <span class="s-k">bodies</span><span class="s-p">:</span>
         <span class="s-k">rules</span><span class="s-p">:</span>
             <span class="s-k">type</span><span class="s-p">:</span> <span class="s-v">message</span>
             <span class="s-k">message</span><span class="s-p">:</span>
-            <span class="s-p">-</span> <span class="s-s">&lt;gray&gt;1. No griefing or stealing.</span>
-            <span class="s-p">-</span> <span class="s-s">&lt;gray&gt;2. Be kind in chat.</span>
-            <span class="s-p">-</span> <span class="s-s">&lt;gray&gt;3. No cheats or hacked clients.</span>
-    <span class="s-k">yes</span><span class="s-p">:</span>
-        <span class="s-k">label</span><span class="s-p">:</span> <span class="s-s">&lt;green&gt;I agree</span>
-        <span class="s-k">script</span><span class="s-p">:</span>
-        <span class="s-p">-</span> <span class="s-cmd">flag</span> &lt;context.connection&gt; <span class="s-s">rules_accepted</span>
-        <span class="s-p">-</span> <span class="s-cmd">adjust</span> &lt;context.connection&gt; <span class="s-s">connect</span>
-    <span class="s-k">no</span><span class="s-p">:</span>
-        <span class="s-k">label</span><span class="s-p">:</span> <span class="s-s">&lt;red&gt;Leave</span>
-        <span class="s-k">script</span><span class="s-p">:</span>
-        <span class="s-p">-</span> <span class="s-cmd">adjust</span> &lt;context.connection&gt; <span class="s-s">"disconnect:</span><span class="s-s">&lt;red&gt;You need to accept the rules."</span></pre>
+            <span class="s-p">-</span> <span class="s-s">&lt;gold&gt;1. &lt;gray&gt;No griefing or stealing.</span>
+            <span class="s-p">-</span> <span class="s-s">&lt;aqua&gt;2. &lt;gray&gt;Be kind in chat.</span>
+            <span class="s-p">-</span> <span class="s-s">&lt;green&gt;3. &lt;gray&gt;No cheats or hacked clients.</span>
+    <span class="s-k">buttons</span><span class="s-p">:</span>
+        <span class="s-k">accept</span><span class="s-p">:</span>
+            <span class="s-k">label</span><span class="s-p">:</span> <span class="s-s">&lt;green&gt;I agree</span>
+            <span class="s-k">script</span><span class="s-p">:</span>
+            <span class="s-p">-</span> <span class="s-cmd">flag</span> &lt;context.connection&gt; <span class="s-s">rules_accepted</span>
+            <span class="s-p">-</span> <span class="s-cmd">adjust</span> &lt;context.connection&gt; <span class="s-s">connect</span>
+        <span class="s-k">leave</span><span class="s-p">:</span>
+            <span class="s-k">label</span><span class="s-p">:</span> <span class="s-s">&lt;red&gt;Leave</span>
+            <span class="s-k">script</span><span class="s-p">:</span>
+            <span class="s-p">-</span> <span class="s-cmd">adjust</span> &lt;context.connection&gt; <span class="s-s">"disconnect:</span><span class="s-s">&lt;red&gt;You need to accept the rules."</span></pre>
             </div>
 
             <h2>Requirements</h2>
