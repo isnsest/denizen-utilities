@@ -17,19 +17,32 @@
 
 <br>
 
-**denizen-utilities** a reliable Denizen add-on designed to bridge the gap between the latest Paper API features and Denizen. It introduces new script containers, objects, and events to extend your server's capabilities.
+**denizen-utilities** is a Denizen add-on that brings the latest Paper API features to your scripts: native dialogs, control over the connection phase before a player joins, client version tags, biome environment attributes and bridges to popular plugins.
 
 ### Supported Platforms
 [![](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/supported/paper_vector.svg)](https://papermc.io/downloads/paper)
 [![](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/supported/purpur_vector.svg)](https://purpurmc.org/)
-[![](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/supported/spigot_vector.svg)](https://www.spigotmc.org/)
+
+### Requirements
+- Paper 1.21+ or 26.x (dialogs need 1.21.7+)
+- Java 25
 
 ---
 
-# Current features:
-- **Native dialog containers:** Full support for **Paper 1.21.7+ Dialog API**. Create native client-side UI screens, including forms with multiple input fields, lists, confirmation prompts—all defined with a simple dialog script container.
-- **PlayerConnectionConfigureEvent:** intercept and manage players before they fully join the server using the player connection setup event and the **ConnectionTag** object. Ideal for forcing players to read the rules or select a language via a dialog -box during the login phase, or for implementing an authorization system via dialogs.
-- **Biome Extensions:** New tags and mechanisms such as **sky_color** and **sky_light_color**, using additions to **BiomeTag**.
-- **Player Extensions:** New mechanisms for **PlayerTag** that make it easy to show (**show_dialog**) or hide (**close_dialog**) interface dialog boxes for active players.
+## Features
 
-    [**View the full documentation**](https://reflect.meigo.pw/)
+- **Dialogs:** a `dialog` script container for Paper's native dialog screens: forms with inputs, lists, multi-button and confirmation dialogs. Open them with the `showdialog` command or the `show_dialog` mechanism, and handle clicks in the `player custom click` event.
+- **Connection phase:** the `player connection configure` event and `ConnectionTag` let you work with a player before they join the world. Show the rules, pick a language or build a login screen with dialogs, then `transfer`, `disconnect` or `reconfigure` the connection.
+- **Client version:** `<PlayerTag.version>`, `<ConnectionTag.version>` and `<util.client_version_by_address[...]>` return the player's real client version, even behind ViaVersion. Requires PacketEvents.
+- **Biome attributes:** `<BiomeTag.attribute[...]>` and the `attribute` mechanism read and change environment attributes such as `sky_color` or `fog_color`.
+
+### Plugin bridges
+Each bridge loads automatically when its plugin is installed.
+
+- [BetterModel](https://modrinth.com/plugin/bettermodel)
+- [SkinsRestorer](https://modrinth.com/plugin/skinsrestorer)
+- [DiscordSRV](https://modrinth.com/plugin/discordsrv)
+- [LiteBans](https://www.spigotmc.org/resources/litebans.3715/)
+- [PacketEvents](https://modrinth.com/plugin/packetevents)
+
+**[Read the full documentation](https://isnsest.github.io/denizen-utilities/)**
